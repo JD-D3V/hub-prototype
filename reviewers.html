@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">   <!-- a prototype: keep it out of search engines -->
+  <title>For reviewers | The HUB | MRU</title>
+  <link rel="icon" href="assets/img/hub-wheel-160.png">
+  <link rel="stylesheet" href="assets/icons/style.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Page-only: styles.css is shared and has no rule for this. A table with three columns does not fit a phone. Below 600px
+       each row is shown as a block: the row heading, then each cell with its column heading in front. The headings row stays
+       in the page for screen readers. */
+    @media (max-width: 600px) {
+      table.stack, table.stack tbody, table.stack tbody tr, table.stack tbody th, table.stack td { display: block; }
+      table.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      table.stack tbody { border-top: 2px solid var(--navy); }
+      table.stack tbody tr { padding: 0.7rem 0; border-bottom: 1px solid var(--rule); }
+      table.stack tbody th, table.stack td { border: 0; padding: 0; }
+      table.stack tbody th { font-size: 1rem; margin-bottom: 0.15rem; }
+      table.stack td::before { content: attr(data-label) ": "; content: attr(data-label) ": " / ""; font-weight: 600; color: var(--navy); }
+    }
+  </style>
+</head>
+<body data-crumb="For reviewers">
+<div class="page wrap">
+  <nav class="side" aria-label="The HUB" data-side></nav>
+  <main id="main">
+    <h1>For reviewers</h1>
+    <p class="lede">Each submission is read by one academic peer and one practice peer. A practice peer is someone who does the work the summary is written for.</p>
+    <p>Review has not started. Submissions are not open, and the Hub Director and spoke leads are not yet appointed.</p>
+
+    <h2 id="invited">If you are invited to review</h2>
+    <p>No one has been invited yet and no process is set. The plan, as far as it is known:</p>
+    <ul>
+      <li>The spoke lead (the editor for one topic area, called a spoke) assigns one academic reviewer and one practice reviewer.</li>
+      <li>You read the plain-language summary, and the full work where there is one. Authors number the lines so you can comment on them.</li>
+      <li>You score the criteria below from 1 to 4 and add comments by line number.</li>
+      <li>An automated plain-language check also reports on each summary. It does not replace your reading. See <a href="#check">The automated check</a> below.</li>
+    </ul>
+    <p>Not set yet: where the review is done, how long it should take and what you will be sent. <a href="#open">What is not set yet</a> lists these and the other open points.</p>
+
+    <h2 id="asked">What each reviewer is asked</h2>
+    <table class="data stack">
+      <thead><tr><th scope="col">Reviewer</th><th scope="col">Looks at</th><th scope="col">Is not asked to</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Academic reviewer</th><td>Methods, evidence and ethics. Whether any finding is stated more broadly than the study supports.</td><td>Judge whether the recommendations would work in a particular workplace.</td></tr>
+        <tr><th scope="row">Practice reviewer</th><td>Usefulness and clarity. Whether the recommendations could really be done in the setting the summary is written for.</td><td>Check the research methods or the statistics.</td></tr>
+      </tbody>
+    </table>
+    <p>The "Is not asked to" column is a proposal. The proposal is that neither reviewer copyedits the work or checks rights. The guidelines make authors their own copyeditors. Who checks the rights declarations is not decided yet.</p>
+    <p>Authors suggest two academic reviewers and two reviewers from practice, industry or community, and the spoke lead picks one of each. Authors may suggest a student reviewer to take the place of the community reviewer.</p>
+    <p>Review is the third of seven steps and follows screening by the spoke lead. The <a href="submit.html#steps">steps from submission to publication</a> are on the For authors page.</p>
+
+    <h2 id="scoring">How work is scored</h2>
+    <p>The review form in the guidelines has six criteria, each scored on a scale from 1 (needs revision) to 4 (exemplary), with comments by line number. Which criteria each reviewer scores is not decided yet.</p>
+    <table class="data">
+      <thead><tr><th scope="col">Criterion</th><th scope="col">What reviewers look for</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Plain language and accessibility</th><td>Reading level, jargon explained, active voice, short sentences.</td></tr>
+        <tr><th scope="row">Structure and cognitive load</th><td>Core finding clear in the first paragraph, scannable layout, no heavy methods.</td></tr>
+        <tr><th scope="row">Audience alignment and utility</th><td>Says what readers should do differently. Professional, warm tone.</td></tr>
+        <tr><th scope="row">Integrity, accuracy and scope</th><td>No overgeneralization. States what the work shows and what it does not.</td></tr>
+        <tr><th scope="row">Actionable outcomes</th><td>Concrete next steps, with links to the full work and a contact.</td></tr>
+        <tr><th scope="row">Design and page budget</th><td>Two pages at most, clean hierarchy, screen-reader friendly headings.</td></tr>
+      </tbody>
+    </table>
+    <p>The form ends with an overall score, the average of the six, then the reviewer's recommendation, two strengths of the work, up to three required edits that must be made before publication, and any final comments.</p>
+    <p>The editors make one of four decisions:</p>
+    <ul>
+      <li>Accept as is.</li>
+      <li>Minor revisions: the author makes the changes and the work is not reviewed again.</li>
+      <li>Major revisions: the work is reviewed again after the changes.</li>
+      <li>Reject or return.</li>
+    </ul>
+    <p>The <a href="submit.html#summary">summary template</a> that authors write to is on the For authors page. A <a href="summary.html?id=debrief-speak-up">complete sample summary</a> shows what a reviewer would read.</p>
+
+    <h2 id="check">The automated check</h2>
+    <p>Each submission also gets an automated plain-language check, run with Gemini. It is advisory: the spoke lead decides what to do with its recommendations, and the academic reviewer remains responsible for accuracy. The <a href="submit.html#ai-check">For authors page</a> describes the check.</p>
+
+    <h2 id="open">What is not set yet</h2>
+    <table class="data">
+      <thead><tr><th scope="col">Question</th><th scope="col">Where it stands</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">How long a review is expected to take</th><td>Not set yet.</td></tr>
+        <tr><th scope="row">Where the review is done, and what a reviewer is sent</th><td>Not set yet. The planned home is the MRU Journal System, and the HUB's journal is not set up.</td></tr>
+                        <tr><th scope="row">Whether reviewers are named on the publication</th><td>Not decided yet.</td></tr>
+        <tr><th scope="row">Whether practice reviewers are paid or recognized</th><td>Not decided yet.</td></tr>
+        <tr><th scope="row">The review form itself</th><td>It is in the governance and operating guidelines of 30 November 2026. It is not yet set up in the journal system.</td></tr>
+      </tbody>
+    </table>
+
+    <section class="box" id="offer" style="margin-top:2rem;max-width:620px">
+      <h2>Offer to review from practice</h2>
+      <p>If you work in practice and would review a summary in your field, tell us where you work and which spokes fit your work. No one is appointed to read offers yet, and how practice reviewers will be found is not decided.</p>
+      <form data-confirm="offer-done" data-tick="Tick the box to agree before you send your offer." novalidate>
+        <div class="field"><label for="rv-sector">Where do you work?</label><select id="rv-sector"><option value="">Choose one</option></select></div>
+        <fieldset><legend>Which spokes fit your work?</legend><div data-spokes></div></fieldset>
+        <div class="field"><label for="rv-email">Email address</label><input id="rv-email" type="email" autocomplete="email" inputmode="email" required data-error="Enter your email address." aria-describedby="rv-err"></div>
+        <label class="check"><input type="checkbox" id="rv-consent" required aria-describedby="rv-err">I agree to be emailed about reviewing for the HUB by the Faculty of Health, Community and Education. I can withdraw at any time.</label>
+        <p class="error" id="rv-err" role="alert" hidden style="margin-top:0.5rem"></p>
+        <div class="actions" style="margin-bottom:0"><button class="btn" type="submit">Send offer</button><span class="small muted">Prototype: nothing you enter is sent or saved.</span></div>
+      </form>
+      <p class="done" id="offer-done" tabindex="-1" hidden>Thank you. This is a prototype, so nothing was sent.</p>
+    </section>
+  </main>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+  // The menus and the spoke list come from the shared data, so they match the reader question and the wheel.
+  $("#rv-sector").insertAdjacentHTML("beforeend", SECTORS.map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join("") + `<option value="other">Other</option>`);
+  $("[data-spokes]").innerHTML = SPOKES.map((s) => `<label class="check"><input type="checkbox" name="spoke" value="${s.id}">${esc(s.full || s.name)}</label>`).join("");
+
+  // On a phone, the three-column table is laid out as blocks (see the style block in the head). Each cell carries its
+  // column heading so it can be shown in front of the text. The explicit roles keep it a table for screen readers in
+  // browsers that drop table roles when the layout changes.
+  $$("table.stack").forEach((t) => {
+    const heads = $$("thead th", t).map((th) => th.textContent);
+    t.setAttribute("role", "table");
+    $$("thead, tbody", t).forEach((el) => el.setAttribute("role", "rowgroup"));
+    $$("tr", t).forEach((el) => el.setAttribute("role", "row"));
+    $$("thead th", t).forEach((el) => el.setAttribute("role", "columnheader"));
+    $$("tbody th", t).forEach((el) => el.setAttribute("role", "rowheader"));
+    $$("tbody tr", t).forEach((tr) => $$("td", tr).forEach((td, i) => { td.setAttribute("role", "cell"); td.dataset.label = heads[i + 1]; }));
+  });
+</script>
+</body>
+</html>

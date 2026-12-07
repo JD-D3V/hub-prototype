@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">   <!-- a prototype: keep it out of search engines -->
+  <title>The HUB: research to practice &amp; back again | MRU</title>
+  <meta name="description" content="Prototype of The HUB, a planned plain-language publication venue at Mount Royal University's Faculty of Health, Community and Education. Not launched. Every publication shown is a sample.">
+  <link rel="icon" href="assets/img/hub-wheel-160.png">
+  <link rel="stylesheet" href="assets/icons/style.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="hero" data-hero aria-label="Browse by spoke">
+  <div class="wrap">
+    <div class="hero__text">
+      <h1>The HUB: research to practice &amp; back again</h1>
+      <p class="lede">Peer-reviewed research and scholarship from the Faculty of Health, Community and Education, written so that practitioners, community partners and industry can use it. The HUB has not launched yet, and the publications shown here are sample content.</p>
+      <div class="actions"><a class="btn" href="browse.html">Browse publications</a><a class="btn btn--plain" href="submit.html">For authors</a></div>
+    </div>
+    <div class="hero__panel">
+      <div class="spokepick"><label for="spoke-select-h">Spoke</label><select id="spoke-select-h"></select></div>
+      <div class="spokepanel" data-spokepanel-h></div>
+    </div>
+    <div class="hero__wheel">
+      <div class="wheelbox" data-wheel-h><span class="wheelbox__pointer" aria-hidden="true"></span></div>
+      <p class="wheel__hint">Turn the wheel, click a spoke, or use the menu.</p>
+    </div>
+  </div>
+</section>
+<div class="page wrap">
+  <nav class="side" aria-label="The HUB" data-side></nav>
+  <main id="main">
+    <div class="home-intro">
+    <h1>The HUB: research to practice &amp; back again</h1>
+    <p class="lede">The HUB publishes research and scholarship from the Faculty of Health, Community and Education. It is written for the practitioners, community partners and industry who can use it in their work.</p>
+    <h2 class="vh">Browse by spoke</h2>
+    <div class="spokes">
+      <div class="spokes__wheel">
+        <div class="wheelbox" data-wheel><span class="wheelbox__pointer" aria-hidden="true"></span></div>
+        <p class="wheel__hint">Turn the wheel, click a spoke, or use the menu.</p>
+      </div>
+      <div class="spokes__side">
+        <div class="spokepick">
+          <label for="spoke-select">Spoke</label>
+          <select id="spoke-select"></select>
+        </div>
+        <div class="spokepanel" data-spokepanel></div>
+      </div>
+    </div>
+    </div>
+
+    <h2>How the HUB works</h2>
+    <p>One academic peer and one practice peer review every publication. Each one opens with a plain-language summary of one to two pages. Publishing here adds to publishing in an academic journal and does not replace it.</p>
+    <p>The HUB has not launched yet, and everything listed on this site is sample content. <a href="about.html#status">Where the HUB is now</a></p>
+    <p>The publications are grouped into seven spokes. Each spoke is a topic, such as Aging or SoTL, the scholarship of teaching and learning. The wheel above shows what a spoke covers and its two newest publications.</p>
+
+    <div class="listhead">
+      <h2>Latest publications</h2>
+      <span class="listhead__links"><a href="browse.html">View all publications</a><a href="monthly.html">Monthly summaries</a></span>
+    </div>
+    <ul class="pubs" data-pubs="4"></ul>
+
+    <h2>Find publications for your work</h2>
+    <p>Each publication names the readers it was written for. Choose a sector to see the publications written for people who work in it.</p>
+    <ul class="cols2" id="sectors"></ul>
+    <p class="muted small">The counts are of sample publications. A publication written for readers in two sectors is counted under both.</p>
+
+    <div class="two">
+      <section class="box" style="align-self:start">
+        <h2>Bring a question from practice</h2>
+        <p>If a question from your work has no answer you can find or use, send it to the HUB. The plan is that the lead for the closest spoke reads it and shares it with the Practice Advisory Board. No spoke leads are appointed and no members are named for the board yet, so nothing sent from this prototype is read.</p>
+        <p><a href="ask.html">Send a question</a></p>
+      </section>
+      <section class="box" id="subscribe">
+        <h2>Subscribe to new publications</h2>
+        <p>Subscribers will get one email a month that lists the new publications, the same list as the <a href="monthly.html">monthly summaries</a>. Before launch, the list will also say when submissions open.</p>
+        <form data-confirm="sub-done" data-tick="Tick the box to agree to the monthly email." novalidate>
+          <div class="field">
+            <label for="sub-email">Email address</label>
+            <input id="sub-email" type="email" autocomplete="email" inputmode="email" required aria-describedby="sub-err" data-error="Enter your email address.">
+          </div>
+          <div class="field">
+            <label for="sub-role">What best describes you today?</label>
+            <select id="sub-role"><option value="">Choose one (optional)</option></select>
+          </div>
+          <label class="check"><input type="checkbox" id="sub-agree" required aria-describedby="sub-err">I agree to receive one email a month about new HUB publications, and a notice when submissions open, from the Faculty of Health, Community and Education, Mount Royal University. I can unsubscribe at any time.</label>
+          <p class="error" id="sub-err" hidden></p>
+          <div class="actions"><button class="btn" type="submit">Subscribe</button></div>
+          <p class="muted small">The mailing list is not running yet, so nothing you enter here is saved or sent. The question about what describes you is draft wording. It needs a research ethics board decision and a privacy review before the HUB can use it.</p>
+        </form>
+        <p class="done" id="sub-done" tabindex="-1" hidden>Thank you. This is a prototype, so no address was saved.</p>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+  // Ways in by reader: one link per sector, with the number of publications written for it.
+  $("#sectors").innerHTML = SECTORS.map((s) => `<li><a href="browse.html?sector=${s.id}">${esc(s.name)}</a> <span class="muted">${plural(ITEMS.filter((i) => i.sectors.includes(s.id)).length, "publication")}</span></li>`).join("");
+
+  // The subscribe form asks the reader question in the team's own wording. Answering it is optional.
+  $("#sub-role").insertAdjacentHTML("beforeend", ROLES.map((r) => `<option value="${r.id}">${esc(r.label)}</option>`).join(""));
+  // An error message is taken away as soon as the reader changes a field, so it is never read out beside a field it does not belong to.
+  const sub = $("#subscribe form");
+  sub.addEventListener("input", (e) => { const err = $("#sub-err"); err.hidden = true; err.textContent = ""; e.target.removeAttribute("aria-invalid"); });
+</script>
+</body>
+</html>

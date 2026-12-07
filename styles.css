@@ -1,0 +1,432 @@
+/* The HUB: public site mockups, version 4.
+   Built on the page pattern Mount Royal University uses for faculty pages: logo header, section title with breadcrumb,
+   side navigation, one content column. Fonts, colours and sizes were read from the live Health, Community and Education
+   page on mtroyal.ca on 6 Dec 2026: body 16px/1.6 #030303, h1 45px, h2 36px, h3 28px #0b59a2, buttons 14px with 1px
+   letter-spacing and 14px 28px padding, a 263px side column, a 120px header. */
+
+@font-face { font-family: "Open Sans"; src: url("assets/fonts/open-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 300 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Open Sans"; src: url("assets/fonts/open-sans-latin-wght-italic.woff2") format("woff2"); font-weight: 300 800; font-style: italic; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --navy: #003a5f;
+  --navy-deep: #003049;
+  --blue: #0f76d7;
+  --link: #0b63b8;
+  --sky: #c8e9f4;
+  --sky-light: #e0f6ff;
+  --text: #030303;
+  --muted: #5f6b76;
+  --grey: #f8f8f8;
+  --rule: #dddddd;
+  --wheel-navy: #0c3b73;
+  --wheel-blue: #0b7fd6;
+  --wrap: 1170px;
+  --pad: clamp(1rem, 3vw, 1.5rem);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; font-family: "Open Sans", Helvetica, Arial, sans-serif; font-size: 1rem; line-height: 1.6; color: var(--text); background: #fff; }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3 { margin: 0; color: var(--navy); font-family: var(--font-head, inherit); font-weight: 600; line-height: 1.2; }
+h1 { font-size: clamp(2rem, 1.35rem + 2.6vw, 2.8125rem); margin-bottom: 0.75rem; }
+h2 { font-size: clamp(1.6rem, 1.25rem + 1.5vw, 2.25rem); margin: 2.5rem 0 0.75rem; }
+h3 { font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.75rem); color: #0b59a2; margin: 1.75rem 0 0.5rem; }
+p { margin: 0 0 1.4rem; }
+ul, ol { margin: 0 0 1rem; padding-left: 1.4rem; }
+li { margin-bottom: 0.35rem; }
+a { color: var(--link); text-underline-offset: 0.15em; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+::selection { background: var(--navy); color: #fff; }
+button, a, label { touch-action: manipulation; }
+.wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--pad); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 30; background: #fff; color: var(--navy); padding: 0.6rem 1rem; }
+.skip:focus { top: 0.5rem; }
+.ph { font-size: 1.1em; vertical-align: -0.12em; }
+[hidden] { display: none !important; }
+.muted { color: var(--muted); }
+.small { font-size: 0.86rem; }
+
+/* Notice strip and header */
+.notice { background: var(--sky); color: var(--navy); font-size: 0.86rem; text-align: center; padding: 0.5rem 0; }
+.header { border-bottom: 1px solid var(--rule); }
+.header .wrap { display: flex; align-items: center; gap: 1.25rem; min-height: 120px; }
+.header__logo { margin-right: auto; }
+.header__logo img { width: 250px; }
+.search { display: flex; }
+.search input { width: 210px; border-radius: 4px 0 0 4px; border-right: 0; }
+.search button { border: 1px solid var(--navy); background: var(--navy); color: #fff; padding: 0 0.8rem; border-radius: 0 4px 4px 0; cursor: pointer; font-size: 1.1rem; }
+
+.titlebar { border-bottom: 1px solid #e8e8e8; }
+.titlebar .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 2rem; padding-block: 1.1rem 0.9rem; }
+.titlebar__name { display: flex; align-items: center; gap: 0.6rem; font-size: 1.75rem; font-weight: 300; color: var(--text); text-decoration: none; line-height: 1.1; }
+.titlebar__name img { width: 34px; height: 34px; border-radius: 50%; }
+.crumbs { font-size: 0.75rem; color: var(--muted); margin: 0; }
+.crumbs a { color: var(--link); text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; }
+
+/* Page layout: side navigation and content */
+.page { display: grid; grid-template-columns: 263px minmax(0, 1fr); gap: 1.875rem; padding-block: 1.875rem 4rem; align-items: start; }
+.side ul { list-style: none; padding: 0; margin: 0 0 1.25rem; font-size: 0.82rem; }
+.side li { margin: 0; }
+.side ul a { display: block; padding: 0.3rem 0 0.3rem 0.9rem; text-decoration: none; position: relative; line-height: 1.35; }
+.side ul a::before { content: ""; position: absolute; left: 0; top: 0.72em; border: 4px solid transparent; border-left-color: var(--blue); }
+.side ul a:hover { text-decoration: underline; }
+.side ul a[aria-current="page"] { font-weight: 700; color: var(--navy); }
+.side ul ul { margin: 0 0 0.25rem 0.9rem; }
+.side .btn { width: 100%; justify-content: center; margin-bottom: 0.75rem; }
+.side__toggle { display: none; }
+.side__dora { width: 70px; margin-top: 1.25rem; }
+
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; font: inherit; font-size: 0.875rem; font-weight: 600; letter-spacing: 1px; line-height: 1.4; padding: 14px 28px; border-radius: 4px; border: 1px solid var(--blue); background: var(--blue); color: #fff; text-decoration: none; cursor: pointer; transition: background-color 160ms ease, border-color 160ms ease, transform 120ms var(--ease-out); }
+.btn:active { transform: scale(0.98); }
+.btn--plain { background: #fff; color: var(--navy); border-color: var(--navy); }
+.btn--link { background: none; border-color: transparent; color: var(--link); padding-inline: 0.25rem; text-decoration: underline; }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .btn--link:hover { background: none; border-color: transparent; color: var(--navy); }
+  a:hover { color: var(--navy); }
+}
+.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 1.25rem 0; }
+
+.lede { font-size: 1.125rem; }
+.callout { background: var(--sky-light); border: 1px solid var(--sky); padding: 1rem 1.25rem; margin: 1.25rem 0; }
+.callout h2 { margin-top: 0; font-size: 1.15rem; }
+.callout p:last-child { margin-bottom: 0; }
+.box { background: var(--grey); border: 1px solid var(--rule); padding: 1.1rem 1.25rem 1.25rem; }
+.box h2, .box h3 { margin-top: 0; font-size: 1.1rem; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+
+/* Forms */
+label, legend { font-weight: 600; color: var(--navy); }
+input[type="email"], input[type="text"], input[type="search"], textarea, select { font: inherit; font-size: max(16px, 0.9375rem); color: var(--text); background: #fff; border: 1px solid #767676; border-radius: 4px; padding: 0.55rem 0.7rem; width: 100%; min-width: 0; }
+.field { display: grid; gap: 0.3rem; margin-bottom: 0.9rem; }
+.inline { display: flex; gap: 0.5rem; }
+.inline input { flex: 1; }
+fieldset { border: 0; padding: 0; margin: 0 0 1.1rem; min-width: 0; }
+legend { padding: 0; margin-bottom: 0.4rem; }
+.check { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.2rem 0; font-weight: 400; color: var(--text); }
+.check input { width: 1.1rem; height: 1.1rem; margin-top: 0.25rem; accent-color: var(--blue); flex: none; }
+.options { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.error { color: #a31515; font-weight: 600; font-size: 0.86rem; margin: 0; }
+.done { font-weight: 600; color: var(--navy); margin: 0; }
+
+/* Publication listing */
+.pubs { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); }
+.pub { padding: 1.1rem 0 1.15rem; margin: 0; border-bottom: 1px solid var(--rule); }
+.pub__type { font-size: 0.78rem; color: var(--muted); margin: 0 0 0.15rem; }
+.pub__type span + span { margin-left: 0.6rem; padding-left: 0.6rem; border-left: 1px solid #bbb; }
+.pub .pub__title { margin: 0 0 0.2rem; padding: 0; border: 0; font-size: 1.15rem; line-height: 1.25; }
+.pub .pub__title a { text-decoration: none; color: var(--link); }
+.pub .pub__title a:hover { text-decoration: underline; }
+.pub__by { margin: 0 0 0.4rem; font-size: 0.88rem; }
+.pub__sum { margin: 0 0 0.5rem; }
+.pub__foot { margin: 0; font-size: 0.82rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.2rem 1.25rem; }
+.listhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; }
+.listhead h2 { margin-bottom: 0.75rem; }
+.listhead__links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.orcid { font-size: 0.82rem; margin-left: 0.35rem; }
+
+/* Browse by spoke: the wheel and its panel */
+.spokes { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: "wheel pick" "wheel panel"; column-gap: 2.25rem; align-items: start; background: var(--grey); border: 1px solid var(--rule); padding: 1.5rem; margin-top: 0.5rem; }
+.spokes__wheel { grid-area: wheel; }
+.spokes__side { display: contents; }
+.spokes .spokepick { grid-area: pick; }
+.spokes .spokepanel { grid-area: panel; }
+.wheelbox { position: relative; width: 100%; aspect-ratio: 1; }
+/* The wheel is two stacked drawings: the part that turns and the hub above it. The script ignores a press outside the rim, so the corners of the box do nothing. */
+/* overflow: hidden, because the corners of the turning drawing swing outside the box and would otherwise widen the page on a phone. */
+.wheel { position: absolute; inset: 0; overflow: hidden; touch-action: pan-y pinch-zoom; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.wheel svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.wheel svg > * { pointer-events: auto; cursor: grab; }
+/* The turning part is kept on its own layer all the time, drawn once in the background. Turning it never redraws it, and there is no moment where the browser swaps one rendering for another. */
+.wheel__spin, .wheel__ring { position: absolute; inset: 0; }
+.wheel__spin { transform-origin: 50% 50%; will-change: transform; }
+/* Safari draws text differently on a moving layer than on a still one unless these are set, which shows as the text changing weight when a turn starts and stops. */
+.wheel { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.wheel__spin, .wheel .spoke, .wheel .rimword { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.wheel__spin { pointer-events: none; }
+.wheel__spin .spoke { pointer-events: auto; }
+.wheel .rim { fill: var(--wheel-navy); }
+.wheel .inner { fill: #fff; }
+.wheel .rimtext { fill: #fff; font-family: "Open Sans", sans-serif; font-weight: 700; font-size: 46px; pointer-events: none; }
+/* The rim's words turn with the wheel. Each line has two drawings, one for each way up, each on its own layer; the one that reads the right way up is shown. */
+.wheel__words { position: absolute; inset: 0; }
+.wheel .rimword { will-change: opacity; }
+.wheel .rimword--far { opacity: 0; }
+/* A spoke is a small box on its own layer: 8 wide and 30 long in hundredths of the wheel, turned about the wheel's centre. */
+.wheel .spoke { position: absolute; left: 46%; top: 10.6%; width: 8%; height: 30%; transform-origin: 50% 131.333%; will-change: transform; cursor: grab; }
+.wheel .spoke__bar { position: absolute; inset: 0; background: var(--wheel-navy); }
+.wheel .spoke.is-blue .spoke__bar { background: var(--wheel-blue); }
+.wheel .lab { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(var(--r)); white-space: nowrap; text-align: center; color: #fff; font-family: "Open Sans", sans-serif; font-weight: 700; font-size: 2.7em; line-height: 1; }
+.wheel .lab--two { font-size: 2.2em; line-height: 1.23; }
+.wheel .spoke.is-on .spoke__bar { background: #fff; box-shadow: inset 0 0 0 0.6em var(--wheel-navy); }
+.wheel .spoke.is-on .lab { color: var(--wheel-navy); }
+/* Two labels per spoke, one for each way round, each on its own layer. The script fades one out as it nears the point
+   where it turns over and the other in after it, so they are never seen together. */
+.wheel .lab { will-change: opacity; }
+.wheel .spoke .lab--far { opacity: 0; }
+.wheel .hubdisc { fill: #fff; stroke: var(--wheel-navy); stroke-width: 10; }
+.wheel .hubtext { fill: var(--wheel-navy); font-family: "Open Sans", sans-serif; font-weight: 800; font-size: 68px; }
+.wheel.is-grabbing svg > *, .wheel.is-grabbing .spoke { cursor: grabbing; }
+/* The spoke a click would choose. Set from script, because a click anywhere in a spoke's slice of the wheel chooses it. */
+.wheel .spoke.is-hover:not(.is-on) .spoke__bar { background: #1a5aa6; }
+.wheel .spoke.is-blue.is-hover:not(.is-on) .spoke__bar { background: #0a68b4; }
+.wheelbox__pointer { position: absolute; right: -15px; top: 50%; margin-top: -9px; border-top: 9px solid transparent; border-bottom: 9px solid transparent; border-right: 12px solid var(--navy); }
+.wheel__hint { font-size: 0.8rem; color: var(--muted); margin: 0.6rem 0 0; text-align: center; }
+/* Every spoke's list sits in the same grid cell; only the selected one is shown. The panel is always as tall as the tallest, so nothing below it moves. */
+.spokepanel { display: grid; }
+/* One panel fades out as the next fades in, over the same 200ms, so the panel is never blank. */
+.spokepane { grid-area: 1 / 1; min-width: 0; opacity: 0; visibility: hidden; transition: opacity 200ms ease, visibility 0s linear 200ms; }
+.spokepane.is-active { opacity: 1; visibility: visible; transition: opacity 200ms ease, visibility 0s; }
+.spokepane > :last-child { margin-bottom: 0; }
+.spokepane > h2, .spokepane > h3 { margin-top: 0; font-size: 1.35rem; padding: 0; border: 0; }
+.spokepane > p { margin-bottom: 0.5rem; }
+.spokepanel .pubs { border-top: 0; }
+.spokepanel .pub { border-bottom: 0; padding: 0.5rem 0 0.4rem; }
+.spokepanel .pub .pub__title { font-size: 1.05rem; }
+.spokepanel .pub__sum { margin-bottom: 0.3rem; }
+.spokepick { margin-bottom: 1rem; }
+.spokepick label { display: block; font-size: 0.82rem; margin-bottom: 0.2rem; }
+
+/* Article page */
+.article { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 2.5rem; align-items: start; }
+.meta { display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 1rem; margin: 0 0 1rem; font-size: 0.88rem; }
+.meta dt { color: var(--muted); }
+.meta dd { margin: 0; overflow-wrap: anywhere; }
+.rail .box { margin-bottom: 1.25rem; font-size: 0.88rem; }
+.rail ul { padding-left: 1.1rem; margin-bottom: 0; }
+.rail .btn { width: 100%; justify-content: center; }
+.cite { font-size: 0.86rem; overflow-wrap: anywhere; }
+
+/* Plain lists used across the deeper pages */
+.cols2 { columns: 2; column-gap: 2.5rem; }
+.cols2 li { break-inside: avoid; }
+.files { list-style: none; padding: 0; margin: 0; }
+.files li { margin: 0; padding: 0.4rem 0; border-top: 1px solid var(--rule); }
+.files li:first-child { border-top: 0; padding-top: 0; }
+.files span { display: block; color: var(--muted); font-size: 0.82rem; }
+.box .meta { margin-bottom: 0; }
+.box > :last-child { margin-bottom: 0; }
+
+/* The reader question: a small panel at the lower right that never covers the text. On phones, a bar along the bottom that opens when tapped. */
+.ask { position: fixed; right: 1rem; bottom: 1rem; z-index: 20; width: min(320px, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; overscroll-behavior: contain; background: #fff; border: 1px solid var(--navy); border-radius: 4px; box-shadow: 0 6px 24px rgb(0 0 0 / 0.18); font-size: 0.9rem; opacity: 1; transform: none; transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out); }
+@starting-style { .ask { opacity: 0; transform: translateY(8px); } }
+.ask__bar { display: none; }
+.ask__body { padding: 0.9rem 1.1rem 1rem; }
+.ask__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 0.4rem; }
+.ask__head h2 { margin: 0; font-size: 1.1rem; padding: 0; border: 0; }
+.ask__head h2:focus { outline: none; }
+.ask__close { background: none; border: 0; padding: 0.35rem; margin: -0.35rem -0.35rem 0 0; font-size: 1.2rem; line-height: 1; color: var(--navy); cursor: pointer; }
+.ask fieldset { margin-bottom: 0.6rem; }
+.ask .actions { margin: 0.5rem 0; }
+.ask .btn { padding: 0.6rem 1.1rem; }
+.ask__note { font-size: 0.8rem; color: var(--muted); margin: 0.5rem 0 0; }
+.ask .done { margin-bottom: 0.6rem; }
+.ask .done:focus { outline: none; }
+/* Only a screen at least 1850px wide has an empty margin beside the page for the open panel. Everywhere else it starts as a
+   one-line bar and opens only when the reader chooses, so it never covers what they are reading. */
+@media (max-width: 1849px) {
+  .ask__bar { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1rem; font: inherit; font-weight: 600; color: var(--navy); background: var(--sky-light); border: 0; padding: 0.8rem 1rem; min-height: 48px; cursor: pointer; }
+  .ask__bar span { color: var(--link); text-decoration: underline; }
+  .ask.is-open .ask__bar { display: none; }   /* once open, the heading and the × take its place */
+  .ask:not(.is-open) .ask__body { display: none; }
+  .has-ask .footer { padding-bottom: 5rem; }  /* so the bar never sits on the last line of the page */
+}
+@media (max-width: 600px) {
+  .ask { left: 0; right: 0; bottom: 0; width: auto; max-height: 85dvh; border-width: 1px 0 0; border-radius: 0; padding-bottom: env(safe-area-inset-bottom, 0px); }
+}
+@media (prefers-reduced-motion: reduce) { .ask { transition: none; } }
+
+/* Tables */
+table.data { width: 100%; border-collapse: collapse; margin: 0.5rem 0 1.25rem; font-size: 0.9rem; }
+table.data caption { text-align: left; font-size: 0.82rem; color: var(--muted); padding-bottom: 0.4rem; }
+table.data th, table.data td { text-align: left; vertical-align: top; padding: 0.55rem 0.75rem 0.55rem 0; border-bottom: 1px solid var(--rule); }
+table.data thead th { color: var(--navy); border-bottom: 2px solid var(--navy); white-space: nowrap; }
+table.data tbody th { font-weight: 600; color: var(--navy); }
+table.data td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.barcell { width: 45%; }
+.barcell i { display: block; height: 14px; min-width: 2px; background: var(--blue); transform-origin: left; }
+.charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.5rem; }
+.charts h3 { margin-top: 1.25rem; }
+.filterbar { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 0.75rem; align-items: end; background: var(--grey); border: 1px solid var(--rule); padding: 1rem; margin-bottom: 1.25rem; }
+.filterbar .field { margin: 0; }
+.filterbar label { font-size: 0.82rem; }
+
+/* Example: abstract beside summary, as two plain boxes */
+.example { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 0.5rem; }
+.example .box h3 { font-size: 0.86rem; color: var(--muted); }
+.example__before { font-family: Georgia, "Times New Roman", serif; font-size: 0.9rem; line-height: 1.55; }
+figcaption { font-size: 0.82rem; color: var(--muted); margin-top: 0.5rem; }
+figure { margin: 0 0 1.25rem; }
+
+/* Download prompt */
+dialog.prompt { border: 1px solid var(--rule); border-radius: 4px; padding: 0; width: min(580px, calc(100vw - 1.5rem)); max-height: calc(100dvh - 1.5rem); overflow: hidden; color: var(--text); box-shadow: 0 10px 40px rgb(0 0 0 / 0.3); opacity: 0; transition: opacity 180ms ease, overlay 180ms allow-discrete, display 180ms allow-discrete; }
+dialog.prompt[open] { opacity: 1; }
+@starting-style { dialog.prompt[open] { opacity: 0; } }
+dialog.prompt::backdrop { background: rgb(0 0 0 / 0.5); }
+dialog.prompt form { display: flex; flex-direction: column; max-height: calc(100dvh - 1.5rem); }
+.prompt__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.25rem 0.9rem; border-bottom: 1px solid var(--rule); }
+.prompt__head h2 { margin: 0; font-size: 1.3rem; }
+.prompt__head h2:focus { outline: none; }
+.prompt__head p { margin: 0.25rem 0 0; font-size: 0.88rem; color: var(--muted); }
+.prompt__close { background: none; border: 0; font-size: 1.3rem; cursor: pointer; color: var(--navy); padding: 0.25rem; line-height: 1; }
+.prompt__body { padding: 1.1rem 1.25rem; overflow: auto; overscroll-behavior: contain; }
+.prompt__foot { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.8rem 1.25rem calc(0.8rem + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--rule); background: var(--grey); }
+
+/* Footer, after mtroyal.ca: navy, link columns, land acknowledgement */
+.footer { background: var(--navy-deep); color: #fff; padding-block: 2.5rem 2rem; font-size: 0.86rem; }
+.footer a { color: #fff; }
+.footer .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2.5rem; }
+.footer h2 { color: #fff; font-size: 1.3125rem; margin: 0 0 0.6rem; overflow-wrap: break-word; }
+.footer ul { list-style: none; padding: 0; margin: 0; }
+.footer li { margin-bottom: 0.3rem; }
+.footer a { text-decoration: none; }
+.footer a:hover { text-decoration: underline; color: #fff; }
+.footer .land { grid-column: 1 / -1; border-top: 1px solid rgb(255 255 255 / 0.25); padding-top: 1.25rem; margin: 0.5rem 0 0; color: #d6e6ef; max-width: 110ch; }
+.footer .copy { grid-column: 1 / -1; margin: 0; color: #d6e6ef; }
+
+/* Below 1100px there is no room for the list beside the wheel, so the menu goes above the wheel and the list below it. */
+@media (max-width: 1100px) {
+  .spokes { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "pick" "wheel" "panel"; }
+  .spokes__wheel { margin-bottom: 1.25rem; }
+  .spokes .wheelbox { max-width: 420px; margin-inline: auto; }
+  .spokes .wheelbox__pointer { display: none; }
+}
+@media (max-width: 900px) {
+  .page { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-top: 1rem; }
+  .side__toggle { display: flex; width: 100%; justify-content: space-between; align-items: center; font: inherit; font-weight: 600; color: var(--navy); background: var(--grey); border: 1px solid var(--rule); border-radius: 4px; padding: 0.7rem 0.9rem; cursor: pointer; }
+  .side__body { display: none; padding-top: 0.75rem; }
+  .side__body.is-open { display: block; }
+  .side ul { font-size: 0.95rem; }
+  .side ul a { padding-block: 0.5rem; }
+  .side__dora { display: none; }
+  .article, .two, .charts, .example { grid-template-columns: minmax(0, 1fr); }
+  .cols2 { columns: 1; }
+  .spokes { padding: 1rem; }
+  .spokes .wheelbox { max-width: 340px; }
+  .filterbar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .filterbar .field:first-child { grid-column: 1 / -1; }
+  .header__logo img { width: 200px; }
+  .header .wrap { flex-wrap: wrap; row-gap: 0; }
+  .search { width: 100%; padding-bottom: 0.75rem; }
+  .search input { width: auto; flex: 1; }
+  .search button { min-height: 44px; }
+  .titlebar__name { font-size: 1.4rem; }
+  table.data { font-size: 0.86rem; }
+}
+@media (max-width: 480px) { .footer .wrap { grid-template-columns: minmax(0, 1fr); } }
+/* Things a finger has to hit get at least 44px of height on narrow screens. */
+@media (max-width: 900px) {
+  .footer li { margin: 0; }
+  .footer ul a { display: inline-block; padding: 0.7rem 0; }
+  .check { padding: 0.6rem 0; }
+  .check input { margin-top: 0.2rem; }
+  .btn--link { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .btn:active { transform: none; } .spokepane, .spokepane.is-active, .wheel .lab, .wheel .rimword { transition: none !important; } }
+/* ---------- Print. The screen type is too large for paper: a publication has to print on the one to two pages the site promises. ---------- */
+@page { size: letter; margin: 13mm 15mm; }
+@media print {
+  .notice, .header, .side, .footer, .rail .btn, dialog, .ask, .crumbs, .noprint { display: none !important; }
+  html { font-size: 9.5pt; }
+  body { line-height: 1.4; color: #000; }
+  .wrap { max-width: none; padding-inline: 0; }
+  .page { display: block; padding-block: 0; }
+  .titlebar { margin-bottom: 8pt; }
+  .titlebar .wrap { padding-block: 0 4pt; }
+  .titlebar__name { font-size: 12pt; }
+  .titlebar__name img { width: 16pt; height: 16pt; }
+  h1 { font-size: 18pt; margin-bottom: 4pt; }
+  h2 { font-size: 12pt; margin: 9pt 0 3pt; }
+  h3 { font-size: 10pt; margin: 5pt 0 2pt; }
+  p, ul, ol { margin-bottom: 5pt; }
+  li { margin-bottom: 1pt; }
+  .lede { font-size: 10.5pt; }
+  .callout, .box { padding: 6pt 9pt; margin: 6pt 0; }
+  .callout h2, .box h2, .box h3 { font-size: 10.5pt; }
+  h1, h2, h3 { break-after: avoid; }
+  li, tr, .callout, .box { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
+.is-print *, .is-print *::before, .is-print *::after { transition: none !important; animation: none !important; }
+
+/* ---------- Theme options (prototype only). The default, "MRU faculty page", is everything above. ---------- */
+@font-face { font-family: "Fira Sans Extra Condensed"; src: url("assets/fonts/fira-sans-extra-condensed-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Fira Sans Extra Condensed"; src: url("assets/fonts/fira-sans-extra-condensed-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url("assets/fonts/source-serif-4-latin-wght-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+.themepick { display: inline-flex; align-items: center; gap: 0.4rem; margin-left: 1rem; }
+.themepick label { font-weight: 600; color: inherit; }
+.themepick select { width: auto; padding: 0.15rem 0.4rem; font-size: 0.86rem; }
+
+/* B. MRU campaign: the look of MRU's "Research with impact" page. Navy title band, condensed capitals, blue corner brackets. */
+[data-theme="campaign"] { --font-head: "Fira Sans Extra Condensed", "Open Sans", sans-serif; }
+[data-theme="campaign"] .titlebar { background: var(--navy); border-bottom: 0; }
+[data-theme="campaign"] .titlebar__name { color: #fff; font-family: var(--font-head); font-weight: 600; font-size: 2rem; text-transform: uppercase; letter-spacing: 0.01em; }
+[data-theme="campaign"] .crumbs { color: var(--sky); }
+[data-theme="campaign"] .crumbs a { color: #fff; }
+[data-theme="campaign"] h1 { position: relative; display: inline-block; font-weight: 700; font-size: clamp(2.3rem, 1.6rem + 2.6vw, 3.4rem); line-height: 1; text-transform: uppercase; padding: 0.9rem 1.1rem 0.8rem; margin-bottom: 1.25rem; }
+[data-theme="campaign"] h1::before, [data-theme="campaign"] h1::after { content: ""; position: absolute; width: 22px; height: 22px; border: 5px solid var(--blue); }
+[data-theme="campaign"] h1::before { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+[data-theme="campaign"] h1::after { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+[data-theme="campaign"] h2 { font-size: 2rem; line-height: 1.1; }
+[data-theme="campaign"] h3, [data-theme="campaign"] .pub .pub__title { font-size: 1.45rem; line-height: 1.15; }
+[data-theme="campaign"] .pub .pub__title a { color: var(--navy); }
+[data-theme="campaign"] .box h2, [data-theme="campaign"] .callout h2 { font-size: 1.45rem; }
+[data-theme="campaign"] .spokes, [data-theme="campaign"] .box { background: var(--sky-light); border-color: var(--sky); }
+
+/* C. Journal: a scholarly look close to the MRU Journal System. Serif headings, warm paper, navy buttons. */
+[data-theme="journal"] { --font-head: "Source Serif 4", Georgia, serif; --blue: #003a5f; --link: #0a4f86; --sky: #e6e0d2; --sky-light: #f6f2e8; --grey: #f7f4ee; --rule: #d9d3c5; }
+[data-theme="journal"] body { background: #fffdf9; }
+[data-theme="journal"] .header, [data-theme="journal"] .header__logo img { background: #fff; }
+[data-theme="journal"] .titlebar { border-bottom: 3px double var(--navy); background: #fff; }
+[data-theme="journal"] .titlebar__name { font-family: var(--font-head); font-weight: 600; color: var(--navy); }
+[data-theme="journal"] h1 { font-weight: 600; font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.5rem); }
+[data-theme="journal"] h2 { font-size: 1.6rem; border-bottom: 1px solid var(--rule); padding-bottom: 0.3rem; }
+[data-theme="journal"] .box h2, [data-theme="journal"] .callout h2, [data-theme="journal"] .listhead h2 { border-bottom: 0; padding-bottom: 0; }
+[data-theme="journal"] .pub .pub__title { font-size: 1.25rem; }
+[data-theme="journal"] .pub .pub__title a { color: var(--navy); }
+[data-theme="journal"] .notice { background: var(--navy); color: #fff; }
+[data-theme="journal"] .lede { font-family: var(--font-head); font-size: 1.15rem; }
+[data-theme="journal"] .btn { border-radius: 2px; }
+
+/* D. HUB blue: built from the wheel's own two blues, so the site and the logo read as one thing. */
+[data-theme="wheel"] { --navy: #0c3b73; --navy-deep: #08294f; --blue: #0a6fc0; --link: #0a62ad; --sky: #cfe4f8; --sky-light: #eef5fc; --grey: #f3f7fb; --rule: #d3dfec; }
+[data-theme="wheel"] .notice { background: var(--navy-deep); color: #fff; }
+[data-theme="wheel"] .titlebar { background: var(--navy); border-bottom: 5px solid #0b7fd6; }
+[data-theme="wheel"] .titlebar__name { color: #fff; font-weight: 700; }
+[data-theme="wheel"] .titlebar__name img { box-shadow: 0 0 0 2px #fff; }
+[data-theme="wheel"] .crumbs { color: #cfe4f8; }
+[data-theme="wheel"] .crumbs a { color: #fff; }
+[data-theme="wheel"] h1, [data-theme="wheel"] h2 { font-weight: 700; }
+[data-theme="wheel"] .side ul a[aria-current="page"] { color: var(--navy); }
+[data-theme="wheel"] .pub .pub__title a { color: var(--navy); }
+[data-theme="wheel"] .spokes { background: var(--sky-light); }
+
+/* E. Faculty page, big wheel: option A with the turnable wheel as the home page hero. */
+.hero { display: none; }
+[data-theme="hero"] .hero { display: block; background: var(--sky-light); border-bottom: 1px solid var(--sky); overflow: hidden; }
+[data-theme="hero"] .home-intro { display: none; }
+[data-theme="hero"] .home-intro + h2 { margin-top: 0; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 320px) minmax(0, 0.85fr); gap: clamp(1.25rem, 2.5vw, 2.5rem); align-items: center; padding-block: 2.5rem; }
+.hero h1 { font-size: clamp(1.8rem, 1.3rem + 1.5vw, 2.35rem); line-height: 1.2; }
+.hero__panel .spokepanel { background: #fff; border: 1px solid var(--rule); padding: 1.1rem 1.25rem 0.6rem; }
+.hero__panel .spokepane > h2 { font-size: 1.2rem; }
+.hero__wheel .wheelbox { width: min(62svh, 46vw, 580px); margin-right: calc(-1 * var(--pad) - 15vw); }
+.hero__wheel .wheelbox__pointer { right: auto; left: -16px; border-right: 0; border-left: 13px solid var(--navy); }
+.hero__wheel .wheel__hint { text-align: left; padding-left: 12%; }
+@media (max-width: 1150px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); grid-template-areas: "text wheel" "panel wheel"; align-items: start; }
+  .hero__text { grid-area: text; } .hero__panel { grid-area: panel; } .hero__wheel { grid-area: wheel; align-self: center; }
+  .hero__wheel .wheelbox { width: min(78vw, 560px); margin-right: -34vw; }
+}
+@media (max-width: 760px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "text" "wheel" "panel"; padding-block: 1.5rem; }
+  .hero__wheel .wheelbox { width: min(84vw, 360px); margin: 0 auto; }
+  .hero__wheel { display: grid; }
+  .hero__wheel .wheelbox__pointer { display: block; }
+  .hero__wheel .wheel__hint { padding-left: 0; text-align: center; }
+}

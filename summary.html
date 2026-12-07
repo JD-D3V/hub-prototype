@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">   <!-- a prototype: keep it out of search engines -->
+  <title>Publication | The HUB | MRU</title>
+  <link rel="icon" href="assets/img/hub-wheel-160.png">
+  <link rel="stylesheet" href="assets/icons/style.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* This page only. The shared sheet has no list inside a definition list, no stacked definition list and no print layout for the article. */
+    .meta ul { list-style: none; padding: 0; margin: 0; }
+    .meta li { margin: 0; }
+    .meta li + li { margin-top: 0.15rem; }
+    .tools .btn { padding-inline: 0.85rem; letter-spacing: 0.4px; }   /* so the actions fit on one line beside the rail */
+    .facts { font-size: inherit; }            /* the evidence and the story are sentences to read, so they are set at body size */
+    .rail .meta { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+    .rail .meta dd { margin-bottom: 0.5rem; }
+    @media (max-width: 600px) {
+      .facts { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+      .facts dd { margin-bottom: 0.5rem; }
+    }
+    .printonly { display: none; }
+    /* On paper the review record and the licence sit side by side under the summary, with labels beside their values. */
+    @media print {
+      .article { display: block; }
+      .printonly { display: block; }
+      .meta { margin-bottom: 5pt; }
+      .files li { padding: 0; border: 0; }
+      .files span { display: inline; margin-left: 6pt; }   /* each file on one line */
+      .rail { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 8pt; align-items: start; margin-top: 8pt; }
+      .rail .box { margin: 0; }
+      .rail .meta { grid-template-columns: auto 1fr; row-gap: 1pt; }
+      .rail .meta dd { margin-bottom: 0; }
+    }
+  </style>
+</head>
+<body data-crumb="Publications">
+<div class="page wrap">
+  <nav class="side" aria-label="The HUB" data-side></nav>
+  <main id="main">
+    <h1 data-text="title"></h1>
+    <!-- Printed and emailed copies lose the notice strip, so the page itself says it is a sample. -->
+    <p data-sample><strong>Sample publication.</strong> The study, its figures and its advice were invented to show the format. Do not use them in practice.</p>
+    <div class="article">
+      <article>
+        <!-- The bottom line comes first, straight under the title, so it is on the first screen of a phone. -->
+        <section class="callout" aria-labelledby="bl-h" style="margin-top:0">
+          <h2 id="bl-h">The bottom line</h2>
+          <p data-text="bluf"></p>
+        </section>
+
+        <div class="actions tools noprint">
+          <button class="btn" type="button" data-download><i class="ph ph-download-simple" aria-hidden="true"></i>Download PDF</button>
+          <a class="btn btn--plain" href="mailto:" data-email>Email to a colleague</a>
+          <button class="btn btn--plain" type="button" data-copy>Copy link</button>
+        </div>
+        <p class="done small noprint" role="status" data-status style="margin-bottom:0.75rem"></p>
+
+        <dl class="meta" id="meta"></dl>
+
+        <h2>About the evidence</h2>
+        <dl class="meta facts" data-evidence></dl>
+        <p class="muted small">Reviewed by one academic peer and one practice peer. <a href="#review">Review record</a></p>
+
+        <h2>Context and problem</h2>
+        <p data-text="why"></p>
+
+        <h2>Key takeaways</h2>
+        <ul id="takeaways"></ul>
+
+        <h2>What this means for you</h2>
+        <div id="for-you"></div>
+
+        <h2>How we studied it</h2>
+        <p data-text="methods"></p>
+
+        <h2>What this does not show</h2>
+        <p data-text="limits"></p>
+
+        <h2>Next steps and contact</h2>
+        <p data-text="next"></p>
+        <p>Contact: the lead author's email address appears here.</p>
+
+        <h2>Files and links</h2>
+        <p class="muted small">These files are not attached in the prototype.</p>
+        <ul class="files" data-files></ul>
+
+        <section id="used">
+          <h2>How this has been used</h2>
+        </section>
+
+        <h2 id="cite-h">How to cite</h2>
+        <p class="cite" id="cite"></p>
+        <p class="printonly small" id="print-address"></p>
+
+        <section class="noprint">
+          <h2>Related publications</h2>
+          <ul class="pubs" data-related></ul>
+          <p style="margin-top:1rem"><a id="all-spoke"></a></p>
+          <p id="same-readers"></p>
+        </section>
+
+        <section class="box noprint" id="tell">
+          <h2>Tell us what happened</h2>
+          <p>If you used this publication, or decided not to, tell the HUB what happened. A few words are enough.</p>
+          <form data-usereport data-confirm="use-done" novalidate>
+            <fieldset>
+              <legend>What did you do with it? Tick all that apply.</legend>
+              <label class="check"><input type="checkbox" name="did" value="discussed">Discussed it with colleagues</label>
+              <label class="check"><input type="checkbox" name="did" value="shared">Shared it</label>
+              <label class="check"><input type="checkbox" name="did" value="adapted">Adapted it for my setting</label>
+              <label class="check"><input type="checkbox" name="did" value="changed">Changed a procedure, program or policy</label>
+              <label class="check"><input type="checkbox" name="did" value="not-used">Decided not to use it</label>
+            </fieldset>
+            <div class="field">
+              <label for="u-what">What happened?</label>
+              <textarea id="u-what" rows="4" aria-describedby="u-what-hint"></textarea>
+              <span class="muted small" id="u-what-hint">Leave out names and details of patients, clients, students or children.</span>
+            </div>
+            <div class="field">
+              <label for="u-why-not">If you decided not to use it, what got in the way?</label>
+              <textarea id="u-why-not" rows="3"></textarea>
+            </div>
+            <div class="field">
+              <label for="u-where">Where do you work?</label>
+              <select id="u-where"></select>
+            </div>
+            <div class="field">
+              <label for="u-email">Email address</label><span class="small muted" id="u-email-hint">Optional. Add it if the authors may contact you to confirm the details.</span>
+              <input id="u-email" type="email" autocomplete="email" inputmode="email" aria-describedby="u-email-hint">
+            </div>
+            <p class="error" role="alert" hidden></p>
+            <div class="actions"><button class="btn" type="submit">Send</button></div>
+            <p class="muted small">Draft wording. Reader questions need a research ethics board decision and a privacy review before the HUB can use them. <a href="about.html#reader-data">What happens to your answers</a></p>
+          </form>
+          <p class="done" id="use-done" tabindex="-1" hidden>Thank you. This is a prototype, so nothing was sent.</p>
+        </section>
+      </article>
+
+      <aside class="rail" aria-label="About this publication">
+        <div class="box" id="review">
+          <h2>Review record</h2>
+          <dl class="meta" data-review></dl>
+          <p>Whether reviewers are named is not decided yet.</p>
+          <p class="noprint"><a href="reviewers.html">How review works</a></p>
+        </div>
+        <div class="box">
+          <h2>Licence</h2>
+          <p>Free to share and adapt for non-commercial use under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>.</p>
+        </div>
+        <div class="box noprint">
+          <h2>Ask a question about this</h2>
+          <p>If this publication raises a question from your own work, send it to the HUB.</p>
+          <p><a href="ask.html">Ask for research</a></p>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+  // The page structure is in the HTML above. This script fills it from one publication in data.js.
+  // With no id in the address the first publication is shown. An id the site does not know gets the not-found page.
+  const asked = new URLSearchParams(location.search).get("id");
+  const item = asked === null ? ITEMS[0] : ITEMS.find((i) => i.id === asked);
+  if (!item) notFound("Publication", [["browse.html", "See all publications"], ["index.html", "Browse by spoke on the HUB home page"], ["ask.html", "Ask for research on a topic you cannot find"]]);
+  else {
+  const s = spokeOf(item.spoke);
+  const doi = `10.xxxxx/hub.${item.id}`;
+  const address = new URL(`summary.html?id=${item.id}`, location.href).href;
+  const li = (arr) => arr.map((t) => `<li>${esc(t)}</li>`).join("");
+  const rows = (pairs) => pairs.map(([dt, dd, attr = ""]) => `<dt>${dt}</dt><dd${attr}>${dd}</dd>`).join("");
+  const GRADES = { "Community readers": "Grade 8 to 10", "Professional readers": "Grade 11 to 12" };
+  document.title = `${item.title} (sample) | The HUB | MRU`;
+
+  for (const key of ["title", "bluf", "why", "methods", "limits", "next"]) $(`[data-text="${key}"]`).textContent = item[key];
+
+  // No names are invented: each author is a placeholder with a real kind of role.
+  const sectors = item.sectors.map((id) => `<a href="browse.html?sector=${id}">${esc(sectorOf(id).name)}</a>`).join("; ");
+  $("#meta").innerHTML = rows([
+    ["Authors", `<ul>${item.authors.map((a) => `<li>Author name, ${esc(a.role)} <a class="orcid" href="https://orcid.org/" aria-label="ORCID iD for this author (sample)">ORCID iD</a></li>`).join("")}</ul>
+      <span class="muted">(names and ORCID iDs appear here; sample) Every author must give an ORCID iD, a free ID number for researchers.</span>`, " data-authors"],
+    ["Published", esc(item.published)],
+    ["Format", esc(item.type)],
+    ["Spoke", `<a href="spoke.html?id=${s.id}">${esc(s.full || s.name)}</a>`],
+    ["Written for", `${esc(item.audience[0].toUpperCase() + item.audience.slice(1))} (${sectors})`],
+    ["Reading level", `${esc(item.level)} (${GRADES[item.level]}). About ${plural(readMinutes(item), "minute")} to read, at 200 words a minute.`],
+    ["DOI", `${doi} (sample)`],
+  ]);
+
+  const ev = item.evidence;
+  $("[data-evidence]").innerHTML = rows([["Kind of study", esc(ev.kind)], ["Who took part", esc(ev.who)], ["What was measured", esc(ev.measured)], ["How sure can we be", esc(ev.sure)]]);
+  $("#takeaways").innerHTML = li(item.takeaways);
+  $("#for-you").innerHTML = item.actions.map((a) => `<h3>${esc(a.who)}</h3><ol>${li(a.steps)}</ol>`).join("");
+
+  // What a reader can open: the files, then the record in the journal system, then the paper a summary is based on.
+  $("[data-files]").innerHTML = item.files.map((f) => `<li>${esc(f.label)}<span>${esc(f.detail)}</span></li>`).join("")
+    + `<li data-fullwork>Record in the MRU Journal System<span>The HUB's journal has not been set up yet, so there is no link in the prototype.</span></li>`
+    + (item.source ? `<li>Source publication<span class="cite">${esc(item.source.citation)} (sample)</span></li>` : "");
+
+  // A story of use where there is one. Without one the section is left off the printed page.
+  const st = item.story;
+  $("#used").classList.toggle("noprint", !st);
+  $("#used").insertAdjacentHTML("beforeend", st
+    ? `<p class="muted small">Sample story. The later sample <a href="impact.html?period=2#stories">impact report</a> lists stories like this one.</p>
+       <h3 style="margin-top:0">${esc(st.title)}</h3>
+       <dl class="meta facts">${rows([["What changed", esc(st.changed)], ["Kind of change", esc(st.kind)], ["How it came about", esc(st.how)], ["What else contributed", esc(st.also)], ["How we know", esc(st.known)]])}</dl>`
+    : `<p>No one has told us how they used this publication yet. <a href="#tell">Tell us what happened</a>.</p>`);
+
+  const names = item.authors.map((_, i) => `Author, ${"ABCDEFGH"[i]}.`);
+  const byline = names.length > 1 ? `${names.slice(0, -1).join(", ")}, &amp; ${names.at(-1)}` : names[0];
+  $("#cite").innerHTML = `${byline} (${item.published.slice(-4)}). ${esc(item.title)}. <em>The HUB: Research to Practice &amp; Back Again</em>. https://doi.org/${doi} (sample DOI)`;
+  $("#print-address").textContent = `Read this online and tell the HUB how you used it: ${address}`;
+
+  // Related work is the rest of the spoke. Sharing a sector does not make two studies related, so the sectors are given as links instead.
+  const others = ITEMS.filter((i) => i.id !== item.id);
+  const related = others.filter((i) => i.spoke === item.spoke);
+  $("[data-related]").innerHTML = related.map((i) => pub(i, { h: 3 })).join("") || `<li class="pub">This is the only publication in ${esc(s.name)} so far.</li>`;
+  $("#same-readers").innerHTML = `More written for readers in ${item.sectors.map((id) => `<a href="browse.html?sector=${id}">${esc(sectorOf(id).name)}</a>`).join(" and ")}.`;
+  $("#all-spoke").href = `spoke.html?id=${s.id}`;
+  $("#all-spoke").textContent = `All ${s.name} publications`;
+
+  $("[data-review]").innerHTML = rows([
+    ["Received", esc(item.received)], ["Accepted", esc(item.accepted)], ["Published", esc(item.published)],
+    ["Academic review", esc(item.review.academic)], ["Practice review", esc(item.review.practice)],
+    ["Plain-language check", "Automated check by Gemini AI. Advisory: the spoke lead decides what to do with its recommendations."],
+  ]);
+
+  // The actions near the top. The reader question never gates the file: the download starts first, then the question appears beside the page.
+  const say = (t) => { $("[data-status]").textContent = t; };
+  $("[data-download]").addEventListener("click", () => { say("Download started. (Prototype: no file is attached.)"); askReaders(); });
+  $("[data-email]").href = `mailto:?subject=${encodeURIComponent(item.title)}&body=${encodeURIComponent(`Sample publication from a prototype of The HUB. The study is invented.\n\n${item.finding}\n\n${address}`)}`;
+  $("[data-copy]").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(address); say("Link copied."); }
+    catch { say(`This browser did not allow copying. The address is ${address}`); }
+  });
+
+  // The question is also offered once at the end of the summary, and only to a reader who scrolled there:
+  // never when the page loads, including when the browser reopens the page already scrolled down.
+  let scrolled = false;
+  addEventListener("load", () => setTimeout(() => addEventListener("scroll", () => { scrolled = true; }, { once: true, passive: true }), 200));
+  const atEnd = new IntersectionObserver((entries) => {
+    if (!entries.at(-1).isIntersecting || !scrolled || scrollY <= 300) return;
+    atEnd.disconnect(); if (!$("[data-ask]")) askReaders();
+  });
+  atEnd.observe($("#cite-h"));
+
+  // Tell us what happened. simpleForms() in app.js checks the form and shows the confirmation. These lines fill the
+  // sector menu, show the email field only when contact is allowed, and stop a form with nothing in it.
+  $("#u-where").innerHTML = `<option value="">Choose one</option>${SECTORS.map((x) => `<option value="${x.id}">${esc(x.name)}</option>`).join("")}<option value="other">Other</option>`;
+  $("#tell").addEventListener("submit", (sub) => {
+    const form = sub.target;
+    const err = $(".error", form), stop = (msg, at) => { sub.preventDefault(); sub.stopPropagation(); err.hidden = false; err.textContent = msg; at.focus(); };
+    if (!$('[name="did"]:checked', form) && !$$("textarea", form).some((t) => t.value.trim())) return stop("Tick a box or write a few words before you send.", $('[name="did"]', form));
+  }, true);
+  }
+</script>
+</body>
+</html>

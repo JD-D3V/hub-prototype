@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">   <!-- a prototype: keep it out of search engines -->
+  <title>Impact report | The HUB | MRU</title>
+  <link rel="icon" href="assets/img/hub-wheel-160.png">
+  <link rel="stylesheet" href="assets/icons/style.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* This page only. Number columns line up under their headings, and the two-column tables stay narrow enough to read across. */
+    table.data thead th.num { text-align: right; }
+    table.data .num:last-child { padding-right: 0; }
+    .narrow { max-width: 36rem; }
+    #ladder td.was { color: var(--muted); }
+    .sub { font-weight: 400; font-size: 0.82rem; color: var(--muted); }
+    #funnel tbody th { width: 60%; }
+    #ladder th.what { font-weight: 400; color: var(--text); }
+    #ladder .what span { display: block; }
+    #ladder .what span + span { margin-top: 0.3rem; }
+    #ladder .rung, #ladder tr.last > * { border-bottom-color: #999; }
+    /* Below 760px four columns do not fit, so each counted thing becomes its own block: what it is, the count, then the source. */
+    @media (max-width: 760px) {
+      #ladder, #ladder caption, #ladder tbody, #ladder th, #ladder td { display: block; }
+      #ladder thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      #ladder tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1rem; padding: 0.55rem 0; border-bottom: 1px solid var(--rule); }
+      #ladder tbody th, #ladder td { border: 0; padding: 0; }
+      #ladder tr.last { border-bottom-color: #999; }
+      #ladder tbody tr:first-child { border-top: 2px solid var(--navy); }
+      #ladder .rung { grid-column: 1 / -1; margin-bottom: 0.4rem; }
+      #ladder.compare tr { grid-template-columns: minmax(0, 1fr) auto auto; }
+      #ladder.compare td.num { text-align: right; }
+      #ladder.compare td.num::before { content: attr(data-label); display: block; font-size: 0.75rem; color: var(--muted); }
+      #ladder .src, #ladder .na { grid-column: 1 / -1; }
+      #ladder .na { margin-top: 0.2rem; }
+      #ladder .src { color: var(--muted); font-size: 0.82rem; }
+      /* The column heading is out of sight here and still read out, so the visible word is kept from screen readers. */
+      #ladder .src::before { content: "Source: "; content: "Source: " / ""; }
+    }
+    @media (max-width: 600px) {
+      #by-spoke thead th { white-space: normal; }
+      #story-list .meta { grid-template-columns: minmax(0, 1fr); }
+      #story-list .meta dd { margin-bottom: 0.5rem; }
+    }
+  </style>
+</head>
+<body data-crumb="Impact report">
+<div class="page wrap">
+  <nav class="side" aria-label="The HUB" data-side></nav>
+  <main id="main">
+    <h1>Impact report</h1>
+    <p class="lede">Twice a year the HUB will report to the Executive Governance Council on what it published, how far it travelled and what readers did with the work.</p>
+
+    <div class="callout">
+      <p><strong>Sample data.</strong> The HUB has not launched. Every figure on this page is invented to show the form of the report.</p>
+    </div>
+
+    <h2 id="definition">What the HUB counts as impact</h2>
+    <p>Impact is a demonstrated contribution to change in practice, policy, services or community well-being outside the university, shown by the people who used the work.</p>
+    <p>Publications, views and downloads are outputs and reach. They show that work was produced and found. Only the two highest rungs of the ladder below, use and outcomes, count as impact.</p>
+    <p>A change in practice rarely has a single cause. The HUB reports that a publication contributed to a change, and each story names what else contributed.</p>
+    <p class="small muted">The definition and the ladder come from the team's research report, which puts them to the associate dean for approval. The report calls the ladder a synthesis of published frameworks, not a validated instrument.</p>
+
+    <div class="field narrow" style="margin-top:2rem">
+      <label for="period">Reporting period</label>
+      <select id="period"></select>
+    </div>
+    <p id="period-note" role="status"></p>
+
+    <h2 id="rungs">The six-rung ladder</h2>
+    <p>The table reads from the lowest rung to the highest.</p>
+    <table class="data" id="ladder" role="table">
+      <caption>Sample counts for the selected period. Counts of readers are among visitors who answered the reader question, and visitors choose whether to answer. Under the proposed rule, a count of readers under 10 is shown as "Fewer than 10".</caption>
+      <colgroup></colgroup>
+      <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Rung</th><th scope="col" role="columnheader">What is counted</th><th scope="col" role="columnheader" class="num" id="th-now">Count</th><th scope="col" role="columnheader" class="num" id="th-first" hidden>First report</th><th scope="col" role="columnheader">Where it comes from</th></tr></thead>
+      <tbody role="rowgroup"></tbody>
+    </table>
+    <p>None of these sources is running yet. The HUB's journal in the MRU Journal System has not been set up. The reader question and the follow-up email need a research ethics board decision and a privacy review before they can be used.</p>
+
+    <h2 id="funnel-h">Down the funnel</h2>
+    <p>Readers drop away at every step between a download and a report of use. The report gives the raw count at each step and works out no percentages, because the last steps hold only tens of readers.</p>
+    <table class="data narrow" id="funnel">
+      <caption></caption>
+      <thead><tr><th scope="col">Step</th><th scope="col" class="num">Count</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p>Not every download is followed by the question. The plan is that it does not appear again for a reader who has already answered or closed it. <span id="funnel-note" hidden>A reply answers a download made three to six months earlier, so some replies follow downloads counted in an earlier report.</span></p>
+    <p id="roles-note" hidden></p>
+
+    <h2 id="published">What has been published</h2>
+    <table class="data" id="by-spoke">
+      <caption>Items published to date, from the sample catalogue, in the order the spokes appear on the wheel.</caption>
+      <thead><tr><th scope="col">Spoke</th><th scope="col" class="num">Items published</th><th scope="col">Formats</th></tr></thead>
+      <tbody></tbody>
+      <tfoot></tfoot>
+    </table>
+    <p>Spokes differ in size and in who they write for. These counts are not a ranking. The Faculty has signed the <a href="https://sfdora.org/read/">Declaration on Research Assessment (DORA)</a>, which asks institutions to consider a broad range of impact measures, including qualitative evidence of influence on policy and practice. The team proposes that the HUB does not rank spokes, departments or authors by views or downloads.</p>
+
+    <h2 id="answered" hidden>Who answered</h2>
+    <div id="who"></div>
+
+    <h2 id="limits">What these numbers cannot show</h2>
+    <ul>
+      <li>Who the readers are, beyond those who answered. The journal system counts views and downloads and does not record who made them.</li>
+      <li>Anything about readers who were never asked. A reader who comes to the journal from a search engine or a DOI link never sees the reader question. A link and QR code at the end of each summary PDF are proposed to cover part of that gap.</li>
+      <li>Whether an intention became action. <a href="https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2016.00072/full">In one Canadian study, 92.6% of respondents intended to use a tool and 37% had used it six months later.</a></li>
+      <li>That a publication was the reason for a change. The HUB contributes to a change and is rarely its only cause.</li>
+      <li>Whether these are good numbers. No comparable hub's impact report was found, so there is no benchmark. The first report is the baseline, and later reports are compared with it.</li>
+    </ul>
+
+    <h2 id="stories">Stories of use</h2>
+    <p>The plan is to check each story with the partner before it is published.</p>
+    <div id="story-list"></div>
+
+    <p style="margin-top:2rem">The About page explains <a href="about.html#reader-data">what happens to reader answers</a>. If you have used a HUB publication, find it in the <a href="browse.html">list of publications</a> and fill in its "Tell us what happened" form.</p>
+  </main>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+  // Two sample reporting periods, named by their place after launch, not by calendar dates. Every count below is invented.
+  // The published items, the spoke table and the stories are read from the shared sample catalogue, so they always agree
+  // with the Publications page. null means the count cannot exist yet in that period.
+  const PERIODS = [
+    { name: "First report: the first six months after launch (sample)",
+      note: "This is the first report after launch. It can show outputs, reach, engagement and intention. Use and outcomes come later, because they depend on follow-up replies and partner interviews.",
+      views: 1840, downloads: 512, viaSite: 331, subscribers: 64, clicks: 142, answered: 47, expects: 31, agreed: 19, replied: null, used: null,
+      stories: null, roles: null },
+    { name: "A later report: a year after the first (sample)",
+      note: "This report comes a year after the first. Replies to the follow-up email and the first partner interviews have come in, and the First report column shows each count from the first report. The prototype has one sample catalogue, so both sample reports count the same publications.",
+      views: 4260, downloads: 1138, viaSite: 702, subscribers: 173, clicks: 388, answered: 94, expects: 61, agreed: 38, replied: 11, used: 4,
+      stories: ITEMS.filter((i) => i.story), roles: { direct: 38, lead: 19, policy: 5, postsec: 12, student: 10, community: 6, other: 3, none: 1 } },
+  ];
+  const NOT_YET = "Not yet available. Follow-up emails go out three to six months after a download, so too few replies are in to report.";
+  const NOT_OUT = "Not yet available. Partner interviews are planned once a year.";
+  const JOURNAL = "MRU Journal System statistics", SITE = "The HUB website", MAIL = "The mailing tool", QUESTION = "The reader question", FOLLOW = "The follow-up email", PARTNER = "Partner interviews";
+  // The eight reader roles, in the order of the reader question, with shorter labels for a table.
+  const ROLE_SHORT = { direct: "Work directly with patients, clients, students or children", lead: "Manage, lead or supervise a team or program", policy: "Work in policy, planning or government", postsec: "Teach or do research at a college or university", student: "Students", community: "Community members, family members, caregivers and people with lived experience", other: "Something else", none: "Preferred not to say" };
+
+  const fmt = (n) => n.toLocaleString("en-CA");
+  // Under the proposed rule, a count of readers under 10 is never printed, so that no reader can be picked out.
+  const readers = (n) => (n === null ? null : n < 10 ? "Fewer than 10" : fmt(n));
+  // Days from submission to publication, from the dates in the catalogue.
+  const spans = ITEMS.map((i) => (new Date(i.published) - new Date(i.received)) / 864e5).filter((d) => d > 0).sort((a, b) => a - b);
+  const medianDays = spans.length ? Math.round((spans[(spans.length - 1) >> 1] + spans[spans.length >> 1]) / 2) : null;
+
+  // Both sample reports read the one sample catalogue, so in the later report the outputs rows say that in the
+  // First report column. Repeating the same two numbers there read as a year in which nothing was published.
+  const SAME = `<span class="sub">Same sample catalogue</span>`;
+  const rungs = (p) => [
+    ["Outputs", "What was published", [
+      ["Items published to date", fmt(ITEMS.length), JOURNAL, SAME],
+      ...(medianDays ? [["Median days from submission to publication", fmt(medianDays), JOURNAL, SAME]] : [])]],
+    ["Reach", "How far it travelled", [
+      ["Summary pages viewed", fmt(p.views), JOURNAL],
+      ["Files downloaded", fmt(p.downloads), JOURNAL],
+      ["Files downloaded from the HUB website", fmt(p.viaSite), SITE],
+      ["Subscribers to the monthly summary", fmt(p.subscribers), MAIL]]],
+    ["Engagement", "How readers responded", [
+      ["Clicks on links in the monthly summary", fmt(p.clicks), MAIL],
+      ["Readers who answered the reader question", readers(p.answered), QUESTION]]],
+    ["Intention", "What readers plan to do", [
+      ["Readers who ticked an expected use", readers(p.expects), QUESTION],
+      ["Readers who agreed to a follow-up email", readers(p.agreed), QUESTION]]],
+    ["Use", "What readers did. Counts as impact.", [
+      ["Readers who replied to the follow-up email", readers(p.replied), FOLLOW],
+      ["Readers who reported using the work", readers(p.used), FOLLOW]], NOT_YET],
+    ["Outcomes", "What changed. Counts as impact.", [
+      ["Changes confirmed with a partner", p.stories ? fmt(p.stories.length) : null, PARTNER]], NOT_OUT],
+  ];
+
+  // One table row for each thing counted. The rung name spans its rows. A rung with nothing to count yet is one row
+  // that lists what will be counted and says why there is no number. When a later report is shown, the first report's
+  // count sits beside each count so the two can be compared.
+  // The roles keep this a table for screen readers when the phone layout stacks it.
+  function drawLadder(p, first) {
+    const table = $("#ladder"), was = first ? rungs(first) : null;
+    table.classList.toggle("compare", !!first);
+    $("#th-first").hidden = !first;
+    $("#th-now").textContent = first ? "This report" : "Count";
+    $("#ladder colgroup").innerHTML = (first ? [15, 31, 13, 13, 28] : [17, 37, 20, 26]).map((w) => `<col style="width:${w}%">`).join("");
+    $("#ladder tbody").innerHTML = rungs(p).map(([rung, says, counted, why], r) => {
+      const waiting = counted.every((c) => c[1] === null);
+      const rows = waiting ? [[counted.map((c) => c[0]), null, [...new Set(counted.map((c) => c[2]))], null]]
+        : counted.map(([what, n, src, same], k) => [[what], n, [src], first ? same || was[r][2][k][1] : null]);
+      return rows.map(([what, n, src, before], k) => `<tr role="row"${k === rows.length - 1 ? ' class="last"' : ""}>
+        ${k ? "" : `<th class="rung" scope="row" role="rowheader" rowspan="${rows.length}" aria-rowspan="${rows.length}">${rung}<br><span class="sub">${says}</span></th>`}
+        <th class="what" scope="row" role="rowheader">${what.map((w) => `<span>${esc(w)}</span>`).join("")}</th>
+        ${n === null ? `<td class="na" role="cell"${first ? ' colspan="2"' : ""}>${why || NOT_YET}</td>` : `<td class="num" role="cell" data-label="This report">${n}</td>`}
+        ${first && n !== null ? `<td class="num was" role="cell" data-label="First report">${before === null ? `<span class="sub">Not yet available</span>` : before}</td>` : ""}
+        <td class="src" role="cell">${src.map(esc).join("<br>")}</td></tr>`).join("");
+    }).join("");
+  }
+
+  function drawFunnel(p) {
+    const steps = [
+      ["Files downloaded from the HUB website", fmt(p.viaSite)],
+      ["Readers who answered", readers(p.answered)],
+      ["Readers who agreed to a follow-up email", readers(p.agreed)],
+      ["Readers who replied to the follow-up email", readers(p.replied)],
+      ["Readers who reported using the work", readers(p.used)],
+    ];
+    const missing = steps.filter((s) => s[1] === null).length;   // the follow-up rows share one cell that says why
+    let said = false;
+    $("#funnel tbody").innerHTML = steps.map(([step, n]) => {
+      const cell = n !== null ? `<td class="num">${n}</td>` : said ? "" : `<td class="na" rowspan="${missing}">${NOT_YET}</td>`;
+      if (n === null) said = true;
+      return `<tr><th scope="row">${step}</th>${cell}</tr>`;
+    }).join("");
+    $("#funnel caption").textContent = `From a download on the HUB website to a reported use, in this period (sample). ${fmt(p.answered)} visitors answered the reader question. Of the ${fmt(p.downloads)} files downloaded, ${fmt(p.downloads - p.viaSite)} were not downloaded from the HUB website, and readers who reach the journal from a search engine or a DOI link are never asked.`;
+    $("#funnel-note").hidden = missing > 0;
+  }
+
+  // The "Who answered" heading is shown only when there is a table under it. Without one, the reason goes with the funnel.
+  function drawWho(p) {
+    $("#answered").hidden = !p.roles;
+    $("#roles-note").hidden = !!p.roles;
+    $("#roles-note").textContent = p.roles ? "" : `So far ${fmt(p.answered)} visitors have answered the reader question (sample). The report shows no count for each role until it has enough answers. How many it needs is not decided yet.`;
+    $("#who").innerHTML = p.roles
+      ? `<table class="data narrow">
+          <caption>Among visitors who answered: ${fmt(p.answered)} answers in this period (sample). Under the proposed rule, a count of readers under 10 is shown as "Fewer than 10".</caption>
+          <thead><tr><th scope="col">What best describes the reader</th><th scope="col" class="num">Answers</th></tr></thead>
+          <tbody>${ROLES.map((r) => `<tr><th scope="row">${esc(ROLE_SHORT[r.id] || r.label)}</th><td class="num">${readers(p.roles[r.id] || 0)}</td></tr>`).join("")}</tbody>
+        </table>
+        <p>Visitors choose whether to answer, so these counts describe the readers who answered and may not describe the rest. The report gives counts and works out no shares.</p>`
+      : "";
+  }
+
+  function drawStories(p) {
+    $("#story-list").innerHTML = p.stories
+      ? p.stories.map((i) => `<h3>${esc(i.story.title)}</h3>
+          <p class="small muted">Sample story.</p>
+          <dl class="meta">
+            <dt>Publication</dt><dd><a href="summary.html?id=${i.id}">${esc(i.title)}</a></dd>
+            <dt>What changed</dt><dd>${esc(i.story.changed)}</dd>
+            <dt>Kind of change</dt><dd>${esc(i.story.kind)}</dd>
+            <dt>How it came about</dt><dd>${esc(i.story.how)}</dd>
+            <dt>What else contributed</dt><dd>${esc(i.story.also)}</dd>
+            <dt>How we know</dt><dd>${esc(i.story.known)}</dd>
+          </dl>`).join("")
+      : `<p>${NOT_OUT} The later sample report, under Reporting period above, has ${plural(ITEMS.filter((i) => i.story).length, "story", "stories")}.</p>`;
+  }
+
+  // What was published does not depend on the period. Spokes stay in wheel order and are never sorted by a count.
+  $("#by-spoke tbody").innerHTML = SPOKES.map((s) => {
+    const items = itemsIn(s.id), kinds = [...new Set(items.map((i) => i.type))];
+    const longName = s.full && s.full !== s.name ? s.full.replace(s.name + ": ", "") : "";
+    return `<tr><th scope="row"><a href="spoke.html?id=${s.id}">${esc(s.name)}</a>${longName ? `<br><span class="sub">${esc(longName)}</span>` : ""}</th>
+      <td class="num">${items.length}</td>
+      <td>${kinds.map((k) => { const n = items.filter((i) => i.type === k).length; return esc(k) + (n > 1 ? ` (${n})` : ""); }).join(", ") || "None yet"}</td></tr>`;
+  }).join("");
+  $("#by-spoke tfoot").innerHTML = `<tr><th scope="row">All spokes</th><td class="num">${ITEMS.length}</td><td>${plural(TYPES.length, "format")}</td></tr>`;
+
+  const sel = $("#period"), note = $("#period-note");
+  sel.innerHTML = PERIODS.map((p, i) => `<option value="${i + 1}">${esc(p.name)}</option>`).join("");
+  // A closed menu on a narrow phone cannot fit "(sample)" after the dates, so there the word moves up into the label.
+  const narrow = matchMedia("(max-width: 480px)");
+  const fit = () => {
+    [...sel.options].forEach((o, i) => (o.textContent = narrow.matches ? PERIODS[i].name.replace(" (sample)", "") : PERIODS[i].name));
+    $('label[for="period"]').textContent = narrow.matches ? "Reporting period (sample)" : "Reporting period";
+  };
+  fit(); narrow.addEventListener("change", fit);
+  function show(i) {
+    const p = PERIODS[i];
+    note.textContent = p.note;
+    drawLadder(p, i ? PERIODS[0] : null); drawFunnel(p); drawWho(p); drawStories(p);
+  }
+  // ?period=2 opens the later report, so it can be linked to.
+  const url = new URL(location.href);
+  sel.selectedIndex = url.searchParams.get("period") === "2" ? 1 : 0;
+  show(sel.selectedIndex);
+  sel.addEventListener("change", () => {
+    show(sel.selectedIndex);
+    if (sel.selectedIndex) url.searchParams.set("period", sel.value); else url.searchParams.delete("period");
+    history.replaceState(null, "", url);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">   <!-- a prototype: keep it out of search engines -->
+  <title>Spoke | The HUB | MRU</title>
+  <link rel="icon" href="assets/img/hub-wheel-160.png">
+  <link rel="stylesheet" href="assets/icons/style.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .box { margin-top: 2.25rem; }
+    #s-readers { color: var(--muted); }
+    #s-people { margin-top: 1.5rem; }
+  </style>
+</head>
+<body data-crumb="Publications">
+<div class="page wrap">
+  <nav class="side" aria-label="The HUB" data-side></nav>
+  <main id="main">
+    <h1 id="s-name"></h1>
+    <p class="lede" id="s-blurb"></p>
+    <p id="s-readers"></p>
+
+    <div class="listhead">
+      <h2>Publications</h2>
+      <a id="s-filter" href="browse.html">Search and filter these publications</a>
+    </div>
+    <ul class="pubs" id="s-pubs"></ul>
+
+    <h2>Questions this spoke takes up</h2>
+    <p>These are examples of the questions that publications in this spoke try to answer.</p>
+    <ul id="s-questions"></ul>
+
+    <section class="box">
+      <h2>Is your question missing?</h2>
+      <p>If these publications do not cover a question from your work, send the question to the HUB.</p>
+      <p><a id="s-ask" href="ask.html">Ask for research</a></p>
+    </section>
+
+    <p class="small muted" id="s-people">Each spoke has a spoke lead, a faculty member who looks after its submissions, and two or three members of the Practice Advisory Board. For this spoke the lead is not yet appointed, and no members are named yet.</p>
+
+  </main>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+  // One spoke, chosen by ?id=. With no id the first spoke is shown. An id the site does not know gets the not-found page.
+  const asked = new URLSearchParams(location.search).get("id");
+  const s = asked === null ? SPOKES[0] : spokeOf(asked);
+  if (!s) notFound("Spoke", [...SPOKES.map((o) => [`spoke.html?id=${o.id}`, o.full || o.name]), ["browse.html", "See all publications"]]);
+  else {
+  const items = itemsIn(s.id);
+  document.title = `${s.full} | The HUB | MRU`;
+  $("#s-name").textContent = s.full;
+  $("#s-blurb").textContent = s.blurb;
+  $("#s-readers").textContent = `Written for ${s.readers}.`;
+  $("#s-questions").innerHTML = s.questions.map((x) => `<li>${esc(x)}</li>`).join("");
+  $("#s-pubs").innerHTML = items.map((i) => pub(i, { h: 3 })).join("") || `<li class="pub">No publications yet.</li>`;
+  $("#s-filter").href = `browse.html?spoke=${s.id}`;
+  $("#s-ask").href = `ask.html?spoke=${s.id}`;   // the form on that page opens with this spoke chosen
+  // The side navigation marks the current spoke from the address. When the address named no spoke, mark the one shown.
+  if (s.id !== asked) $$(`.side a[href="spoke.html?id=${s.id}"]`).forEach((a) => a.setAttribute("aria-current", "page"));
+  }
+</script>
+</body>
+</html>

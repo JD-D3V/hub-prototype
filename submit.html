@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">   <!-- a prototype: keep it out of search engines -->
+  <title>For authors | The HUB | MRU</title>
+  <link rel="icon" href="assets/img/hub-wheel-160.png">
+  <link rel="stylesheet" href="assets/icons/style.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Page-only styles. styles.css is shared and has no rule for these two things. */
+    /* 1. The label inside each example box is an h4. */
+    .example .box h4 { margin: 0 0 0.4rem; font-size: 0.86rem; font-weight: 600; line-height: 1.25; color: var(--muted); }
+    @media (min-width: 601px) { #process td:last-child { white-space: nowrap; } }
+    /* 2. Tables with three or four columns do not fit a phone. Below 600px each row is shown as a block: the row heading,
+       then each cell with its column heading in front. The headings row stays in the page for screen readers. */
+    @media (max-width: 600px) {
+      table.stack, table.stack tbody, table.stack tbody tr, table.stack tbody th, table.stack td { display: block; }
+      table.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      table.stack tbody { border-top: 2px solid var(--navy); }
+      table.stack tbody tr { padding: 0.7rem 0; border-bottom: 1px solid var(--rule); }
+      table.stack tbody th, table.stack td { border: 0; padding: 0; }
+      table.stack tbody th { font-size: 1rem; margin-bottom: 0.15rem; }
+      table.stack td::before { content: attr(data-label) ": "; content: attr(data-label) ": " / ""; font-weight: 600; color: var(--navy); }
+    }
+  </style>
+</head>
+<body data-crumb="For authors">
+<div class="page wrap">
+  <nav class="side" aria-label="The HUB" data-side></nav>
+  <main id="main">
+    <h1>For authors</h1>
+    <p class="lede">The HUB is a non-traditional venue for research and scholarship aimed at practitioners, professionals, industry and community audiences. It supplements publication in academic journals.</p>
+
+    <div class="callout">
+      <h2 id="not-open">Submissions are not open yet</h2>
+      <p>The HUB's journal in the MRU Journal System has not been set up, and the Hub Director and spoke leads (one editor for each topic area, called a spoke) are not yet appointed. No opening date has been given. To hear when submissions open, <a href="index.html#subscribe">subscribe to new publications</a>.</p>
+      <p>Until then, you can prepare using the plan below.</p>
+    </div>
+
+    <nav aria-label="On this page">
+      <ul class="cols2">
+        <li><a href="#who">Who can submit</a></li>
+        <li><a href="#back">What you get back</a></li>
+        <li><a href="#publish">What we publish</a></li>
+        <li><a href="#summary">The plain-language summary</a></li>
+        <li><a href="#steps">From submission to publication</a></li>
+        <li><a href="#rights">Rights and sources</a></li>
+        <li><a href="#before">Before you submit</a></li>
+        <li><a href="#agree">Submission agreement</a></li>
+      </ul>
+    </nav>
+
+    <h2 id="who">Who can submit</h2>
+    <p>HCE faculty members, clinical and field instructors, undergraduate and graduate students, and alumni. Practice partners take part as co-authors with one of these.</p>
+
+    <h2 id="back">What you get back</h2>
+    <ul>
+      <li>A citable item with a permanent DOI (a lasting web address) or URI, linked to your ORCID record. When DOIs are issued is not confirmed yet.</li>
+      <li>Views and downloads for your item, twice a year. Proposed; not built yet.</li>
+      <li>Contact from readers who used the work, where they agree.</li>
+      <li>Any story of use that involves your item. The plan is to check each story with the partner it concerns. Whether authors are asked too is not decided yet.</li>
+    </ul>
+    <p>Contact from readers depends on the reader questions and the follow-up email. Both need a research ethics board decision and a privacy review before they can be used.</p>
+
+    <h2 id="publish">What we publish</h2>
+    <p>Every submission includes a plain-language summary of one to two pages and 1,000 words at most. Send it together with the items listed under "What to send".</p>
+    <p class="small muted">The two right-hand columns are a draft for discussion.</p>
+    <table class="data stack" id="formats">
+      <thead><tr><th scope="col">Format</th><th scope="col">What it is</th><th scope="col">What to send</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Original research</th><td>A study you carried out that has not been published elsewhere.</td><td>The full manuscript, with numbered lines.</td></tr>
+        <tr><th scope="row">Applied research</th><td>A study done with a practice partner on a question from their setting.</td><td>The full report, with numbered lines.</td></tr>
+        <tr><th scope="row">Practice brief</th><td>What a study, or a review of studies, means for one area of practice.</td><td>The brief.</td></tr>
+        <tr><th scope="row">Field toolkit</th><td>Templates, checklists or scripts that a team can use as they are.</td><td>The tools, as files that others can edit.</td></tr>
+        <tr><th scope="row">Clinical algorithm</th><td>A step-by-step decision path for one clinical situation.</td><td>The algorithm as an image, and the same steps written out as text.</td></tr>
+        <tr><th scope="row">Intervention guide</th><td>Instructions for running a program or a session, with the materials it needs.</td><td>The guide and its handouts.</td></tr>
+        <tr><th scope="row">Policy brief</th><td>A problem, the options and a recommendation, written for decision-makers.</td><td>The brief.</td></tr>
+        <tr><th scope="row">White paper</th><td>A longer report that sets out the evidence on one issue.</td><td>The paper, with numbered lines.</td></tr>
+        <tr><th scope="row">Artistic output</th><td>Creative work that carries research or scholarship, such as an exhibit or a performance.</td><td>A recording or images of the work, and a short statement about it.</td></tr>
+        <tr><th scope="row">Open educational resource</th><td>Teaching material that others are free to reuse and adapt.</td><td>The resource, in a format that others can edit.</td></tr>
+        <tr><th scope="row">Podcast</th><td>An audio episode. The plan is to host it on a Faculty YouTube channel.</td><td>The audio file and a transcript.</td></tr>
+        <tr><th scope="row">Video</th><td>A video. The plan is to host it on a Faculty YouTube channel.</td><td>The video file and captions.</td></tr>
+        <tr><th scope="row">Infographic</th><td>One page that shows a finding as a picture.</td><td>The image, and a text description for people who use screen readers.</td></tr>
+        <tr><th scope="row">Other</th><td>Work that fits none of the formats above.</td><td>A short rationale for why it fits none of the formats.</td></tr>
+      </tbody>
+    </table>
+    <p>Original research cannot be published in two places, but a paper published elsewhere can have a plain-language summary here. For that kind of submission, send the summary with the full citation and DOI of the paper.</p>
+
+    <h2 id="summary">The plain-language summary</h2>
+    <p>Every submission must include a summary of one to two pages and 1,000 words at most, placed at the start. A busy practitioner should be able to take in the core findings in under five minutes. Use this structure.</p>
+    <table class="data stack" id="template">
+      <thead><tr><th scope="col">Section</th><th scope="col">Position</th><th scope="col">Purpose</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The core finding</th><td>Top 20% of page 1</td><td>Lead with the real-world impact or main discovery in two to three sentences.</td></tr>
+        <tr><th scope="row">Context and problem</th><td>Middle of page 1</td><td>Why the work was done and what practical gap it addresses.</td></tr>
+        <tr><th scope="row">Key takeaways</th><td>Bottom of page 1</td><td>Three or four bullet points. No statistical formulas.</td></tr>
+        <tr><th scope="row">Practical implications</th><td>Top 40% of page 2</td><td>What practitioners, policy makers or community leaders should do differently.</td></tr>
+        <tr><th scope="row">How we studied it</th><td>Middle of page 2</td><td>Design, sample and data sources in two to three sentences, without jargon. Say plainly what the work covers and its limits: who was studied, where, and what was not measured.</td></tr>
+        <tr><th scope="row">Next steps and contact</th><td>Bottom of page 2</td><td>Future directions, lead author contact, and a link or QR code to the full work.</td></tr>
+      </tbody>
+    </table>
+    <p>The sections and positions come from the template in the guidelines. On a published page the limits are shown under a heading of their own, "What this does not show", so readers cannot miss them.</p>
+    <p>On a published page two sections carry plainer headings: "The core finding" appears as "The bottom line", and "Practical implications" appears as "What this means for you". The sample page also has a box called "About the evidence". That box is a proposal from this prototype and is not in the guidelines' template, so who would write it is not decided.</p>
+    <p>Write at a Grade 8 to 10 level for community readers, or Grade 11 to 12 for professional readers. The guidelines ask for sentences of about 15 to 20 words in the active voice.</p>
+    <ul class="files">
+      <li><a href="summary.html?id=debrief-speak-up">See a complete sample summary as it appears on the HUB</a><span>Sample content.</span></li>
+      <li>Summary template (Word)<span>Not attached in the prototype.</span></li>
+    </ul>
+
+    <h3>Example</h3>
+    <p>The same sample study written two ways.</p>
+    <div class="example">
+      <div class="box example__before">
+        <h4>Journal abstract</h4>
+        <p><b>Abbreviated structured debriefing and voice behaviour among novice registered nurses: a quasi-experimental study</b></p>
+        <p data-abstract></p>
+      </div>
+      <div class="box" data-plain>
+        <h4>Plain-language summary</h4>
+      </div>
+    </div>
+
+    <h2 id="steps">From submission to publication</h2>
+    <p>The guidelines set out seven steps. Who does each step and what you receive are proposed until the editorial team (the Hub Director and the spoke leads) is appointed. The time for each step is not set yet.</p>
+    <table class="data stack" id="process">
+      <thead><tr><th scope="col">Step</th><th scope="col">Who does it</th><th scope="col">What you receive</th><th scope="col">How long</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Submit</th><td>You, in the MRU Journal System.</td><td>A confirmation that your submission arrived.</td><td>Not set yet.</td></tr>
+        <tr><th scope="row">Screening</th><td>The spoke lead checks that the work is relevant to professional practice and meets ethics requirements, and goes through the pre-screen checklist: format, spoke, word count, referencing style, ORCID iDs, and statements on copyright, research ethics, AI use, conflicts of interest, data availability and funding. An AI pre-screen in the journal system may help.</td><td>A message saying whether the work goes to review.</td><td>Not set yet.</td></tr>
+        <tr><th scope="row">Review</th><td>One academic reviewer, one practice reviewer, and the automated plain-language check.</td><td>Nothing until the reviews are in.</td><td>Not set yet.</td></tr>
+        <tr><th scope="row">Decision</th><td>The spoke lead and the Hub Director together. If they cannot agree, the associate dean is consulted and the Hub Director decides.</td><td>One of four decisions, with the reviewers' comments: accept as is, minor revisions (no second review), major revisions (reviewed again) or reject.</td><td>Not set yet.</td></tr>
+        <tr><th scope="row">Revision</th><td>You revise in response to the reviewers' comments.</td><td>A final decision on the revised work.</td><td>Not set yet.</td></tr>
+        <tr><th scope="row">Publication</th><td>The editorial team, with the journal manager.</td><td>A permanent DOI or URI for your item, published under a CC BY-NC 4.0 licence (free to share and adapt for non-commercial use). Video and audio go on a Faculty YouTube channel.</td><td>Not set yet.</td></tr>
+        <tr><th scope="row">Promotion</th><td>The editorial team.</td><td>A place in the monthly summary of new work. The plan is also to share your item with partner networks.</td><td>Not set yet.</td></tr>
+      </tbody>
+    </table>
+    <p>You suggest two reviewers of each kind, and the spoke lead picks one of each. You may suggest a student reviewer to take the place of the community reviewer.</p>
+
+    <h3 id="ai-check">The AI plain-language check</h3>
+    <p>The check is run with Gemini, an AI tool, using the HUB plain-language framework in the guidelines. It runs once the human reviewers have finished, and the spoke lead may also use it to screen a submission before review.</p>
+    <table class="data">
+      <tbody>
+        <tr><th scope="row">What it checks</th><td>The six parts of the framework: plain language (reading level, jargon, sentence length), structure and bottom line first, usefulness to the audience, accuracy and scope (no overgeneralizing, clear about what is not proven), next steps and links, and the two-page, 1,000-word budget.</td></tr>
+        <tr><th scope="row">What it does not do</th><td>It does not judge the research methods and does not decide whether work is accepted. Whether it has any part in checking rights is not decided yet.</td></tr>
+        <tr><th scope="row">Its status</th><td>Advisory. The guidelines give the spoke lead complete say over what to do with its recommendations, and the academic reviewer remains responsible for accuracy.</td></tr>
+        <tr><th scope="row">Can an author opt out</th><td>No. The guidelines make agreeing to the check one of the conditions of submitting.</td></tr>
+        <tr><th scope="row">Who checks accuracy and scope</th><td>The academic reviewer, who is responsible for confirming that no finding is stated more broadly than the study supports.</td></tr>
+        <tr><th scope="row">Not confirmed yet</th><td>The guidelines name Mount Royal University's Gemini. Which account runs the check is not confirmed. The team's research suggests an MRU account, where Google says chats are not read by people or used for training. Gemini's data regions are the US or the EU, so your text would be processed outside Canada. MRU has not confirmed any of this.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Evaluation criteria</h3>
+    <p>The review form in the guidelines has six criteria scored from 1 to 4, with comments by line number. The criteria and the scale are on the <a href="reviewers.html#scoring">For reviewers</a> page.</p>
+
+    <h2 id="rights">Rights and sources</h2>
+    <p>You must give proof of copyright clearance for all text, images, media and other material you did not create. The plan is that you do this with a declaration that lists the source and licence of each item, with the permission attached where one was needed.</p>
+    <table class="data">
+      <thead><tr><th scope="col">Your situation</th><th scope="col">What to do</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">You cite a source.</th><td>Nothing more. Citing a source never needs permission.</td></tr>
+        <tr><th scope="row">You reproduce someone else's figure or text.</th><td>List its source and licence in the declaration. Reproducing may need permission from whoever holds the rights.</td></tr>
+        <tr><th scope="row">Your paper is already published.</th><td>A summary in new words is low risk. Give the full citation and DOI, and show that you have the right to publish it. Figures and tables from the published version usually belong to the journal, so redraw them or check the article's licence.</td></tr>
+        <tr><th scope="row">The material is on stricter terms than CC BY-NC 4.0.</th><td>The HUB publishes under CC BY-NC 4.0. Add a notice beside the material saying it is not covered by that licence, or leave it out.</td></tr>
+      </tbody>
+    </table>
+    <p>The editors may ask to see the proof. Who checks it, and how closely, is not decided yet. Automated tools can flag overlap with other work, but they cannot tell who holds the rights.</p>
+    <ul class="files">
+      <li>Rights and sources declaration (form)<span>Not drafted yet.</span></li>
+    </ul>
+    <p class="small muted" style="margin-top:0.75rem">This guidance is a draft and is not legal advice.</p>
+
+    <h2 id="before">Before you submit</h2>
+    <ul>
+      <li>Name the target audience for the work.</li>
+      <li>Provide an ORCID iD (a personal research identifier) for every author.</li>
+      <li>Provide proof of research ethics approval where human participants were involved.</li>
+      <li>Suggest at least two academic reviewers and two reviewers from practice, industry or community. You may suggest a student reviewer in place of the community reviewer.</li>
+      <li>Follow APA style (the American Psychological Association's citation format) and number the lines of your document.</li>
+      <li>List the source and licence of everything in your submission that you did not create.</li>
+      <li>Copyedit your own work. The guidelines say the editors are not paid to copyedit.</li>
+    </ul>
+
+    <section class="box" id="agree" style="margin-top:2rem">
+      <h2>Submission agreement</h2>
+      <p>Submissions are not open yet. When they open, the plan is that you agree to statements like these five before you continue. The wording is a draft, and which author agreement the HUB uses is not decided yet.</p>
+      <form data-confirm="go-done" data-tick="Tick all five statements to continue." novalidate>
+        <label class="check"><input type="checkbox" required aria-describedby="go-err">I agree to review by an academic peer and a practice peer.</label>
+        <label class="check"><input type="checkbox" required aria-describedby="go-err">I agree to review by Gemini AI using the HUB plain-language framework.</label>
+        <label class="check"><input type="checkbox" required aria-describedby="go-err">I agree to open publication of my submission, including the summary and everything it links to, under CC BY-NC 4.0, except material I have listed as not covered by that licence.</label>
+        <label class="check"><input type="checkbox" required aria-describedby="go-err">I have listed the source and licence of everything in my submission that I did not create.</label>
+        <label class="check"><input type="checkbox" required aria-describedby="go-err">I agree to the Faculty using usage data linked to my item's DOI to study readership of the HUB.</label>
+        <p class="error" id="go-err" role="alert" hidden style="margin-top:0.5rem"></p>
+        <div class="actions" style="margin-bottom:0"><button class="btn" type="submit">Continue</button><span class="small muted">Submissions will be handled in the MRU Journal System.</span></div>
+      </form>
+      <p class="done" id="go-done" tabindex="-1" hidden>Submissions are not open yet. When they are, you would continue in the MRU Journal System from here.</p>
+    </section>
+  </main>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+  // The example: the sample journal abstract beside the first sample publication's bottom line and action steps.
+  const sample = ITEMS[0];
+  $("[data-abstract]").textContent = SAMPLE_ABSTRACT;
+  $("[data-plain]").insertAdjacentHTML("beforeend", `<p><b>${esc(sample.title)}</b></p><p>${esc(sample.bluf)}</p>` +
+    sample.actions.map((a) => `<p style="margin-bottom:0.25rem">${esc(a.who)}</p><ul>${a.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>`).join(""));
+
+  // On a phone, tables with three or four columns are laid out as blocks (see the style block in the head). Each cell
+  // carries its column heading so it can be shown in front of the text. The explicit roles keep each one a table for
+  // screen readers in browsers that drop table roles when the layout changes.
+  $$("table.stack").forEach((t) => {
+    const heads = $$("thead th", t).map((th) => th.textContent);
+    t.setAttribute("role", "table");
+    $$("thead, tbody", t).forEach((el) => el.setAttribute("role", "rowgroup"));
+    $$("tr", t).forEach((el) => el.setAttribute("role", "row"));
+    $$("thead th", t).forEach((el) => el.setAttribute("role", "columnheader"));
+    $$("tbody th", t).forEach((el) => el.setAttribute("role", "rowheader"));
+    $$("tbody tr", t).forEach((tr) => $$("td", tr).forEach((td, i) => { td.setAttribute("role", "cell"); td.dataset.label = heads[i + 1]; }));
+  });
+</script>
+</body>
+</html>

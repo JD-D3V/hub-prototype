@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">   <!-- a prototype: keep it out of search engines -->
+  <title>Monthly summaries | The HUB | MRU</title>
+  <meta name="description" content="Each month's new HUB publications, the same list subscribers receive by email. Prototype: every publication shown is a sample.">
+  <link rel="icon" href="assets/img/hub-wheel-160.png">
+  <link rel="stylesheet" href="assets/icons/style.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-crumb="Monthly summaries">
+<div class="page wrap">
+  <nav class="side" aria-label="The HUB" data-side></nav>
+  <main id="main">
+    <h1>Monthly summaries</h1>
+    <p class="lede">Each month the HUB posts a summary of the work it published that month. Subscribers get the same list by email.</p>
+    <p><a href="index.html#subscribe">Subscribe to the monthly summary</a> or <a href="browse.html">search all publications</a>.</p>
+    <div id="months"></div>
+  </main>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+  // One section for each month that has new work, newest first. ITEMS is kept newest first, and each item names its month.
+  const months = [...new Set(ITEMS.map((i) => i.date))];
+  $("#months").innerHTML = months.map((m) => {
+    const items = ITEMS.filter((i) => i.date === m);
+    const spokes = [...new Set(items.map((i) => spokeOf(i.spoke).name))];
+    return `<section aria-labelledby="m-${m.replace(/\W/g, "")}">
+      <h2 id="m-${m.replace(/\W/g, "")}">${esc(m)}</h2>
+      <p class="muted small">${plural(items.length, "new publication")}, in ${spokes.map(esc).join(", ")}.</p>
+      <ul class="pubs">${items.map((i) => pub(i, { h: 3 })).join("")}</ul>
+    </section>`;
+  }).join("");
+</script>
+</body>
+</html>

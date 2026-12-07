@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">   <!-- a prototype: keep it out of search engines -->
+  <title>Ask for research | The HUB | MRU</title>
+  <link rel="icon" href="assets/img/hub-wheel-160.png">
+  <link rel="stylesheet" href="assets/icons/style.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-crumb="Ask for research">
+<div class="page wrap">
+  <nav class="side" aria-label="The HUB" data-side></nav>
+  <main id="main">
+    <h1>Ask for research</h1>
+    <p class="lede">If there is a question in your work that research has not answered, or has answered somewhere you cannot read, send it here. Questions go from practice back to researchers.</p>
+    <p id="q-note" hidden>Your search for "<span></span>" is already in <a href="#send">the form below</a>. Add detail before you send it.</p>
+
+    <h2 id="what-happens">What happens to a question</h2>
+    <p>This is the plan. None of it is set up yet.</p>
+    <ol>
+      <li>The lead for the closest spoke reads it.</li>
+      <li>It is shared with the Practice Advisory Board, which looks for gaps across the field.</li>
+      <li>It may lead to a summary of research that already exists.</li>
+      <li>If you leave an email address, the HUB plans to reply.</li>
+    </ol>
+    <div class="callout">
+      <p>The spoke leads are not yet appointed and no members are named for the Practice Advisory Board yet, so nothing sent from this prototype is read. No reply time has been set.</p>
+    </div>
+
+    <div class="box" style="max-width:620px">
+      <h2 id="send">Send a question</h2>
+      <form data-confirm="ask-done" novalidate>
+        <div class="field"><label for="q-text">What is the question or problem?</label><textarea id="q-text" rows="5" required data-error="Write your question before sending."></textarea></div>
+        <div class="field"><label for="q-who">Who does it affect?</label><span class="small muted" id="q-who-hint">For example, residents in long-term care or first-year students.</span><input id="q-who" type="text" aria-describedby="q-who-hint"></div>
+        <div class="field"><label for="q-sector">Where do you work?</label><select id="q-sector"><option value="">Choose one</option><option value="other">Other</option></select></div>
+        <div class="field"><label for="q-spoke">Which spoke is closest?</label><select id="q-spoke" aria-describedby="q-spoke-hint"><option value="">Not sure</option></select><span class="small muted" id="q-spoke-hint" hidden></span></div>
+        <div class="field">
+          <label for="q-email">Email address</label><span class="small muted" id="q-email-hint">Optional. Add it if you would like the HUB to reply about this question.</span>
+          <input id="q-email" type="email" autocomplete="email" inputmode="email" aria-describedby="q-email-hint">
+        </div>
+        <p class="error" id="q-err" role="alert" hidden></p>
+        <button class="btn" type="submit">Send question</button>
+      </form>
+      <p class="done" id="ask-done" tabindex="-1" hidden>Thank you. This is a prototype, so nothing was sent.</p>
+      <p class="small muted">Draft wording. <a href="about.html#reader-data">What happens to your information</a> is on the About page.</p>
+    </div>
+
+    <h2 id="so-far">Questions from practice so far</h2>
+    <p>None yet. The HUB has not launched.</p>
+
+    <h2 id="other-ways">Other ways to take part from practice</h2>
+    <ul>
+      <li><a href="reviewers.html">Review as a practice peer</a>. Each submission will be read by one academic peer and one practice peer.</li>
+      <li><a href="browse.html">Find the publication you used</a> to tell the HUB what happened. Each publication page has a form called "Tell us what happened".</li>
+    </ul>
+  </main>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+const form = $('form[data-confirm="ask-done"]'), err = $("#q-err"), params = new URLSearchParams(location.search);
+$("#q-sector").lastElementChild.insertAdjacentHTML("beforebegin", SECTORS.map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join(""));
+$("#q-spoke").insertAdjacentHTML("beforeend", SPOKES.map((s) => `<option value="${s.id}">${esc(s.full)}</option>`).join(""));
+
+// A search that found nothing arrives here as ?q=. A spoke page can send ?spoke=.
+const q = (params.get("q") || "").trim();
+if (q) { $("#q-text").value = q; $("#q-note span").textContent = q; $("#q-note").hidden = false; }
+if (spokeOf(params.get("spoke"))) $("#q-spoke").value = params.get("spoke");
+
+// Under the Spoke menu, say what the chosen spoke covers, with one question of the kind it takes.
+const aboutSpoke = () => { const s = spokeOf($("#q-spoke").value), hint = $("#q-spoke-hint"); hint.hidden = !s; hint.textContent = s ? `${s.blurb} For example: ${s.questions[0]}` : ""; };
+$("#q-spoke").addEventListener("change", aboutSpoke); aboutSpoke();
+
+// The form has one error message. Show it under the field it is about.
+form.addEventListener("submit", () => {
+  const bad = $("[aria-invalid]", form);
+  if (bad && !err.hidden) bad.closest(".field").append(err);
+});
+</script>
+</body>
+</html>

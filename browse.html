@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">   <!-- a prototype: keep it out of search engines -->
+  <title>Publications | The HUB | MRU</title>
+  <link rel="icon" href="assets/img/hub-wheel-160.png">
+  <link rel="stylesheet" href="assets/icons/style.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Five fields. On a wide screen the search box takes two of three columns. On a phone styles.css stacks the menus two to a row. */
+    @media (min-width: 901px) {
+      .filterbar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .filterbar .field:first-child { grid-column: span 2; }
+    }
+    /* A text box and a menu are drawn at different heights by default. Matching them keeps the labels in a row level. */
+    .filterbar input, .filterbar select { height: 2.75rem; }
+    /* The count line keeps its height when the clear button comes and goes, so the list below does not jump. */
+    #listbar { align-items: center; gap: 0 1rem; min-height: 2.5rem; margin-bottom: 0.4rem; }
+    #listbar p { margin: 0; }
+    #clear-top { padding: 0.4rem 0; }
+    #pages { margin-top: 2rem; }
+    #pages h2 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .pagehits { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); }
+    .pagehits li { margin: 0; padding: 0.75rem 0; border-bottom: 1px solid var(--rule); }
+    .pagehits a { font-weight: 600; }
+    .pagehits p { margin: 0.2rem 0 0; }
+  </style>
+</head>
+<body data-crumb="Publications">
+<div class="page wrap">
+  <nav class="side" aria-label="The HUB" data-side></nav>
+  <main id="main">
+    <h1>Publications</h1>
+
+    <form class="filterbar" id="filters" role="search" aria-label="Filter publications">
+      <div class="field"><label for="q">Search</label><input id="q" type="search" enterkeyhint="search"></div>
+      <div class="field"><label for="f-spoke">Spoke</label><select id="f-spoke"><option value="">All spokes</option></select></div>
+      <div class="field"><label for="f-type">Format</label><select id="f-type"><option value="">All formats</option></select></div>
+      <div class="field"><label for="f-for">Written for</label><select id="f-for"><option value="">All readers</option></select></div>
+      <div class="field"><label for="f-sort">Sort by</label><select id="f-sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="title">Title, A to Z</option></select></div>
+    </form>
+
+    <div class="listhead" id="listbar">
+      <p class="muted small" id="count" aria-live="polite"></p>
+      <button class="btn btn--link" type="button" id="clear-top" hidden>Clear the filters</button>
+    </div>
+    <p id="spokenote" hidden></p>
+    <ul class="pubs" id="results"></ul>
+    <div id="empty" hidden>
+      <p>If the topic you need is not here, <a href="ask.html" id="ask-link">ask for research on it</a>.</p>
+      <p><button class="btn btn--plain" type="button" id="clear">Clear the filters</button></p>
+    </div>
+    <section id="pages" hidden aria-labelledby="pages-h">
+      <h2 id="pages-h">On the HUB's pages</h2>
+      <ul class="pagehits"></ul>
+    </section>
+  </main>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+  const q = $("#q"), fSpoke = $("#f-spoke"), fType = $("#f-type"), fFor = $("#f-for"), fSort = $("#f-sort");
+  fSpoke.insertAdjacentHTML("beforeend", SPOKES.map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join(""));
+  fType.insertAdjacentHTML("beforeend", TYPES.map((t) => `<option>${esc(t)}</option>`).join(""));
+  fFor.insertAdjacentHTML("beforeend", SECTORS.map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join(""));
+
+  // The address carries the filters, so a filtered list can be bookmarked or sent to a colleague.
+  const params = new URLSearchParams(location.search);
+  const fields = [["q", q], ["spoke", fSpoke], ["type", fType], ["sector", fFor], ["sort", fSort]];
+  for (const [key, el] of fields) {
+    const v = params.get(key);
+    if (v && (el === q || [...el.options].some((o) => o.value === v))) el.value = v;
+  }
+
+  // What the search reads for each publication: the title and format, the finding and its context, the takeaways,
+  // the steps for practice, the files, who it was written for, and the name and description of its spoke.
+  const about = (i) => [i.title, i.type, i.finding, i.bluf, i.why, ...i.takeaways, ...i.actions.flatMap((a) => [a.who, ...a.steps]), ...i.files.map((f) => f.label)].join(" ").toLowerCase();
+  const words = new Map(ITEMS.map((i) => {
+    const s = spokeOf(i.spoke);
+    return [i, [about(i), i.audience, i.level, ...i.sectors.map((id) => sectorOf(id).name), i.dept, s.name, s.full, s.blurb].join(" ").toLowerCase()];
+  }));
+  // What each publication is about, without the names of its department, sector and spoke. The any-word search below
+  // reads only this, so that "mental health" does not list every publication from a department with Health in its name.
+  const topic = new Map(ITEMS.map((i) => [i, about(i)]));
+  const common = (t) => ITEMS.filter((i) => topic.get(i).includes(t)).length > ITEMS.length / 3;
+
+  // A search word also finds its plainer forms: "falls" finds "fall" and "teaching" finds "teach".
+  const stem = (t) => { const s = t.replace(/(ies|ing|es|ed|s)$/, ""); return s.length >= 4 ? s : t; };
+
+  function render() {
+    const text = q.value.trim(), terms = text.toLowerCase().split(/\s+/).filter(Boolean).map(stem);
+    const spoke = fSpoke.value, type = fType.value, sector = fFor.value, sort = fSort.value;
+    const inFilters = ITEMS.filter((i) => (!spoke || i.spoke === spoke) && (!type || i.type === type) && (!sector || i.sectors.includes(sector)));
+    let hits = inFilters.filter((i) => terms.every((t) => words.get(i).includes(t)));
+    // No publication has every search word: show the ones that are about at least one of them, and say so.
+    // A word that a third of the catalogue shares says nothing about the topic, so it cannot be the only match.
+    let loose = !hits.length && terms.length > 1;
+    if (loose) { const rare = terms.filter((t) => !common(t)); hits = inFilters.filter((i) => rare.some((t) => topic.get(i).includes(t))); loose = hits.length > 0; }
+    if (sort === "old") hits = [...hits].reverse();               // ITEMS is kept newest first
+    if (sort === "title") hits = [...hits].sort((a, b) => a.title.localeCompare(b.title));
+    $("#results").innerHTML = hits.map((i) => pub(i, { h: 2 })).join("");
+    $("#results").hidden = !hits.length; $("#empty").hidden = !!hits.length;
+    searchPages(terms);
+
+    // The count line names the filters in use, in the words of the menus.
+    const active = [spoke && `Spoke: ${spokeOf(spoke).name}.`, type && `Format: ${type}.`, sector && `Written for: ${sectorOf(sector).name}.`, text && `Search: ${text}.`].filter(Boolean);
+    const lead = !hits.length ? "No publications match." : loose ? `No publication has all of these words. Showing ${plural(hits.length, "publication")} with at least one of them.` : active.length ? `Showing ${hits.length} of ${plural(ITEMS.length, "publication")}.` : `Showing all ${plural(ITEMS.length, "publication")}.`;
+    $("#count").textContent = [lead, ...active].join(" ");
+    $("#count").className = hits.length ? "muted small" : "";
+    $("#clear-top").hidden = !active.length || !hits.length;
+
+    const s = spoke && spokeOf(spoke);
+    $("#spokenote").hidden = !s || !hits.length;
+    if (s) $("#spokenote").innerHTML = `${esc(s.full)}. ${esc(s.blurb)} <a href="spoke.html?id=${s.id}">About this spoke</a>`;
+    // The ask page puts the search words into its form and chooses the spoke, so the reader does not type them twice.
+    const ask = new URLSearchParams(); if (text) ask.set("q", text); if (spoke) ask.set("spoke", spoke);
+    $("#ask-link").href = ask.toString() ? `ask.html?${ask}` : "ask.html";
+
+    for (const [key, el] of fields) { if (el.value && !(key === "sort" && el.value === "new")) params.set(key, el === q ? text : el.value); else params.delete(key); }
+    if (!text) params.delete("q");
+    const query = params.toString();
+    try { history.replaceState(null, "", query ? `?${query}` : location.pathname); } catch {}   // some browsers limit how often the address may change
+  }
+  // The HUB's own pages, searched by section. They are read once, the first time someone searches, and split at each
+  // heading, so a match links to the part of the page that covers it. The filters apply to publications only.
+  const SITE = [["about.html", "About and governance"], ["submit.html", "For authors"], ["reviewers.html", "For reviewers"], ["ask.html", "Ask for research"], ["impact.html", "Impact report"]];
+  let sections = null, asked = 0;
+  const readPages = () => sections || (sections = Promise.all(SITE.map(async ([url, name]) => {
+    try {
+      const doc = new DOMParser().parseFromString(await (await fetch(url)).text(), "text/html"), main = doc.querySelector("main");
+      if (!main) return [];
+      main.querySelectorAll("script, style, form, nav, [hidden], .vh").forEach((e) => e.remove());
+      // Text is read block by block (a paragraph, a list item, a table cell), and each block ends as a sentence, so a
+      // table row reads "How copyright declarations are checked. Not decided yet." and not as one run-on line.
+      const BLOCK = "p, li, th, td, dt, dd, caption", out = []; let h2 = { id: "", title: "" }, cur = { url, page: name, id: "", title: "", text: "" };
+      for (const node of main.querySelectorAll(`h2, h3, ${BLOCK}`)) {
+        if (/^H[23]$/.test(node.tagName)) {
+          if (cur.text.trim()) out.push(cur);
+          const title = node.textContent.trim().replace(/\s+/g, " "), own = node.id || node.parentElement.closest("[id]:not(main)")?.id || "";
+          if (node.tagName === "H2") h2 = { id: own, title };
+          cur = { url, page: name, id: own || h2.id, title: node.tagName === "H3" && h2.title ? `${h2.title} › ${title}` : title, text: "" };
+        } else if (!node.querySelector(BLOCK)) {
+          const t = node.textContent.trim().replace(/\s+/g, " ");
+          if (t) cur.text += " " + (/[.!?:…]$/.test(t) ? t : t + ".");
+        }
+      }
+      if (cur.text.trim()) out.push(cur);
+      return out.map((s) => ({ ...s, text: s.text.replace(/\s+/g, " ").trim() }));
+    } catch { return []; }
+  })).then((all) => all.flat()));
+  // The sentence that holds the search word. A long one is cut to about 200 characters around the word.
+  const sentenceWith = (text, term) => {
+    const parts = text.split(/(?<=[.!?])\s+/), hit = parts.find((p) => p.toLowerCase().includes(term)) || parts[0];
+    if (hit.length <= 200) return hit;
+    const at = Math.max(0, hit.toLowerCase().indexOf(term) - 80), cut = hit.slice(at, at + 200);
+    return (at ? "…" + cut.replace(/^\S*\s/, "") : cut).replace(/\s+\S*$/, "") + "…";
+  };
+  async function searchPages(terms) {
+    const mine = ++asked, box = $("#pages");
+    if (!terms.length) { box.hidden = true; return; }
+    const all = await readPages();
+    if (mine !== asked) return;   // the reader has typed more since
+    const hits = all.map((s) => {
+      const head = s.title.toLowerCase(), body = s.text.toLowerCase();
+      if (!terms.every((t) => head.includes(t) || body.includes(t))) return null;
+      // A word in the heading counts most. Otherwise what counts is how much of the section is about the words, so a short
+      // section on the topic comes before a long one that mentions it in passing.
+      const words = body.split(" ").length;
+      const lead = body.slice(0, 200);   // a section whose opening is about the word is about the word
+      return { s, score: terms.reduce((n, t) => n + (head.includes(t) ? 5 : 0) + (lead.includes(t) ? 2 : 0) + ((body.split(t).length - 1) * 100) / (words + 50), 0) };
+    }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 5);
+    box.hidden = !hits.length;
+    $(".pagehits", box).innerHTML = hits.map(({ s }) => `<li><a href="${s.url}${s.id ? "#" + s.id : ""}">${esc(s.page)}${s.title ? ` › ${esc(s.title)}` : ""}</a><p class="small">${esc(sentenceWith(s.text, terms[0]))}</p></li>`).join("");
+  }
+
+  // Clearing empties the search and the three filters. The sort order is not a filter and stays as chosen.
+  const clear = () => { for (const el of [q, fSpoke, fType, fFor]) el.value = ""; render(); q.focus(); };
+  $("#filters").addEventListener("input", render);
+  // The list updates as the reader types. On a phone, the keyboard's search key puts the keyboard away so the results can be seen.
+  $("#filters").addEventListener("submit", (e) => { e.preventDefault(); if (matchMedia("(pointer: coarse)").matches) q.blur(); });
+  $("#clear").addEventListener("click", clear);
+  $("#clear-top").addEventListener("click", clear);
+  render();
+</script>
+</body>
+</html>
