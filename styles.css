@@ -373,8 +373,11 @@ dialog.prompt form { display: flex; flex-direction: column; max-height: calc(100
 [data-theme="campaign"] h1::before { top: 0; left: 0; border-right: 0; border-bottom: 0; }
 [data-theme="campaign"] h1::after { bottom: 0; right: 0; border-left: 0; border-top: 0; }
 [data-theme="campaign"] h2 { font-size: 2rem; line-height: 1.1; }
-[data-theme="campaign"] h3, [data-theme="campaign"] .pub .pub__title { font-size: 1.45rem; line-height: 1.15; }
-[data-theme="campaign"] .pub .pub__title a { color: var(--navy); }
+/* The condensed capitals are for short headings only. Long text set that way is slow to read, so publication titles
+   (in lists and at the top of a publication) and smaller headings use the body font, as on the faculty page. */
+[data-theme="campaign"] h3, [data-theme="campaign"] .pub .pub__title { font-family: "Open Sans", sans-serif; font-weight: 700; font-size: 1.2rem; line-height: 1.35; letter-spacing: 0; }
+[data-theme="campaign"] h1[data-text="title"] { font-family: "Open Sans", sans-serif; font-weight: 700; font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.5rem); line-height: 1.2; text-transform: none; }
+[data-theme="campaign"] h2 { letter-spacing: 0.01em; }
 [data-theme="campaign"] .box h2, [data-theme="campaign"] .callout h2 { font-size: 1.45rem; }
 [data-theme="campaign"] .spokes, [data-theme="campaign"] .box { background: var(--sky-light); border-color: var(--sky); }
 
