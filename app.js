@@ -20,11 +20,17 @@ const PRINT = new URLSearchParams(location.search).has("print");
 if (PRINT) document.documentElement.classList.add("is-print");
 
 // Theme options for the prototype. The choice is kept in this browser; ?theme= overrides it.
-const THEMES = [["faculty", "A. MRU faculty page"], ["campaign", "B. MRU campaign"], ["journal", "C. Journal"], ["wheel", "D. HUB blue"], ["hero", "E. Faculty page, big wheel"]];
+// The looks being compared. C is A's layout and reading type with B's title band and bracketed page titles.
+const THEMES = [["faculty", "A. MRU faculty page"], ["campaign", "B. MRU campaign"], ["blend", "C. Blend of A and B"]];
+// The large wheel as the home page's top band is no longer offered, but it still opens from its address
+// (?theme=hero): the wheel checks use it to test the wheel turning on the left-hand side.
+const UNLISTED = [["hero", "Faculty page, big wheel"]];
 const setTheme = (t) => { if (t === "faculty") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t; };
 const savedTheme = () => { try { return localStorage.getItem("hub-theme"); } catch { return null; } };
-let theme = new URLSearchParams(location.search).get("theme") || savedTheme() || "faculty";
-if (!THEMES.some(([id]) => id === theme)) theme = "faculty";
+const themeAsked = new URLSearchParams(location.search).get("theme");
+let theme = themeAsked || savedTheme() || "faculty";
+// A saved or linked theme that has been retired opens as A. An unlisted one opens only when the address asks for it.
+if (!THEMES.some(([id]) => id === theme) && !(theme === themeAsked && UNLISTED.some(([id]) => id === theme))) theme = "faculty";
 setTheme(theme);
 const reduceMotion = () => PRINT || matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -63,7 +69,7 @@ function chrome() {
   if (heroTop) { heroTop.id = "top"; heroTop.tabIndex = -1; }
   document.body.insertAdjacentHTML("afterbegin", `<a class="skip" href="${heroTop ? "#top" : "#main"}">Skip to main content</a>
     <div class="notice"><div class="wrap">Prototype for discussion. The publications and figures shown are sample entries.
-      <span class="themepick"><label for="theme">Theme</label><select id="theme">${THEMES.map(([id, name]) => `<option value="${id}"${id === theme ? " selected" : ""}>${name}</option>`).join("")}</select></span></div></div>
+      <span class="themepick"><label for="theme">Theme</label><select id="theme">${[...THEMES, ...UNLISTED.filter(([id]) => id === theme)].map(([id, name]) => `<option value="${id}"${id === theme ? " selected" : ""}>${name}</option>`).join("")}</select></span></div></div>
     <header class="header"><div class="wrap">
       <a class="header__logo" href="${HCE}index.htm"><img src="assets/img/mru-hce-wordmark.jpg" alt="Mount Royal University, Faculty of Health, Community and Education" width="250" height="88"></a>
       ${here === "browse.html" ? "" : `<form class="search" role="search" action="browse.html"><label class="vh" for="site-q">Search the HUB</label><input id="site-q" name="q" type="search" placeholder="Search the HUB"><button type="submit" aria-label="Search"><i class="ph ph-magnifying-glass" aria-hidden="true"></i></button></form>`}

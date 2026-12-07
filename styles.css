@@ -357,59 +357,35 @@ dialog.prompt form { display: flex; flex-direction: column; max-height: calc(100
 /* ---------- Theme options (prototype only). The default, "MRU faculty page", is everything above. ---------- */
 @font-face { font-family: "Fira Sans Extra Condensed"; src: url("assets/fonts/fira-sans-extra-condensed-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 @font-face { font-family: "Fira Sans Extra Condensed"; src: url("assets/fonts/fira-sans-extra-condensed-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Source Serif 4"; src: url("assets/fonts/source-serif-4-latin-wght-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
 .themepick { display: inline-flex; align-items: center; gap: 0.4rem; margin-left: 1rem; }
 .themepick label { font-weight: 600; color: inherit; }
-.themepick select { width: auto; padding: 0.15rem 0.4rem; font-size: 0.86rem; }
+.themepick select { width: auto; max-width: 100%; padding: 0.15rem 0.4rem; font-size: 0.86rem; }
 
-/* B. MRU campaign: the look of MRU's "Research with impact" page. Navy title band, condensed capitals, blue corner brackets. */
-[data-theme="campaign"] { --font-head: "Fira Sans Extra Condensed", "Open Sans", sans-serif; }
-[data-theme="campaign"] .titlebar { background: var(--navy); border-bottom: 0; }
-[data-theme="campaign"] .titlebar__name { color: #fff; font-family: var(--font-head); font-weight: 600; font-size: 2rem; text-transform: uppercase; letter-spacing: 0.01em; }
-[data-theme="campaign"] .crumbs { color: var(--sky); }
-[data-theme="campaign"] .crumbs a { color: #fff; }
-[data-theme="campaign"] h1 { position: relative; display: inline-block; font-weight: 700; font-size: clamp(2.3rem, 1.6rem + 2.6vw, 3.4rem); line-height: 1; text-transform: uppercase; padding: 0.9rem 1.1rem 0.8rem; margin-bottom: 1.25rem; }
-[data-theme="campaign"] h1::before, [data-theme="campaign"] h1::after { content: ""; position: absolute; width: 22px; height: 22px; border: 5px solid var(--blue); }
-[data-theme="campaign"] h1::before { top: 0; left: 0; border-right: 0; border-bottom: 0; }
-[data-theme="campaign"] h1::after { bottom: 0; right: 0; border-left: 0; border-top: 0; }
-[data-theme="campaign"] h2 { font-size: 2rem; line-height: 1.1; }
-/* The condensed capitals are for short headings only. Long text set that way is slow to read, so publication titles
-   (in lists and at the top of a publication) and smaller headings use the body font, as on the faculty page. */
+/* B. MRU campaign: the look of MRU's "Research with impact" page. Navy title band, condensed capitals, blue corner brackets.
+   C. Blend of A and B: A's layout and reading type, with B's title band and bracketed page title only.
+   Rules marked B+C are shared; the rest of this block is B alone. */
+:root { --font-condensed: "Fira Sans Extra Condensed", "Open Sans", sans-serif; }
+[data-theme="campaign"] { --font-head: var(--font-condensed); }
+/* B+C: navy title band */
+:is([data-theme="campaign"], [data-theme="blend"]) .titlebar { background: var(--navy); border-bottom: 0; }
+:is([data-theme="campaign"], [data-theme="blend"]) .titlebar__name { color: #fff; font-family: var(--font-condensed); font-weight: 600; font-size: 2rem; text-transform: uppercase; letter-spacing: 0.01em; }
+:is([data-theme="campaign"], [data-theme="blend"]) .crumbs { color: var(--sky); }
+:is([data-theme="campaign"], [data-theme="blend"]) .crumbs a { color: #fff; }
+/* B+C: the page title in condensed capitals inside blue corner brackets */
+:is([data-theme="campaign"], [data-theme="blend"]) main h1 { position: relative; display: inline-block; font-family: var(--font-condensed); font-weight: 700; font-size: clamp(2.3rem, 1.6rem + 2.6vw, 3.4rem); line-height: 1; text-transform: uppercase; padding: 0.9rem 1.1rem 0.8rem; margin-bottom: 1.25rem; }
+:is([data-theme="campaign"], [data-theme="blend"]) main h1::before, :is([data-theme="campaign"], [data-theme="blend"]) main h1::after { content: ""; position: absolute; width: 22px; height: 22px; border: 5px solid var(--blue); }
+:is([data-theme="campaign"], [data-theme="blend"]) main h1::before { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+:is([data-theme="campaign"], [data-theme="blend"]) main h1::after { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+/* B+C: a publication's title is a sentence, so it keeps the reading type, still in the brackets. */
+:is([data-theme="campaign"], [data-theme="blend"]) main h1[data-text="title"] { font-family: "Open Sans", sans-serif; font-weight: 700; font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.5rem); line-height: 1.2; text-transform: none; }
+/* B only: condensed section headings. Smaller headings and publication titles keep the reading type, because the
+   condensed capitals are slow to read at length. */
+[data-theme="campaign"] h2 { font-size: 2rem; line-height: 1.1; letter-spacing: 0.01em; }
 [data-theme="campaign"] h3, [data-theme="campaign"] .pub .pub__title { font-family: "Open Sans", sans-serif; font-weight: 700; font-size: 1.2rem; line-height: 1.35; letter-spacing: 0; }
-[data-theme="campaign"] h1[data-text="title"] { font-family: "Open Sans", sans-serif; font-weight: 700; font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.5rem); line-height: 1.2; text-transform: none; }
-[data-theme="campaign"] h2 { letter-spacing: 0.01em; }
 [data-theme="campaign"] .box h2, [data-theme="campaign"] .callout h2 { font-size: 1.45rem; }
 [data-theme="campaign"] .spokes, [data-theme="campaign"] .box { background: var(--sky-light); border-color: var(--sky); }
 
-/* C. Journal: a scholarly look close to the MRU Journal System. Serif headings, warm paper, navy buttons. */
-[data-theme="journal"] { --font-head: "Source Serif 4", Georgia, serif; --blue: #003a5f; --link: #0a4f86; --sky: #e6e0d2; --sky-light: #f6f2e8; --grey: #f7f4ee; --rule: #d9d3c5; }
-[data-theme="journal"] body { background: #fffdf9; }
-[data-theme="journal"] .header, [data-theme="journal"] .header__logo img { background: #fff; }
-[data-theme="journal"] .titlebar { border-bottom: 3px double var(--navy); background: #fff; }
-[data-theme="journal"] .titlebar__name { font-family: var(--font-head); font-weight: 600; color: var(--navy); }
-[data-theme="journal"] h1 { font-weight: 600; font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.5rem); }
-[data-theme="journal"] h2 { font-size: 1.6rem; border-bottom: 1px solid var(--rule); padding-bottom: 0.3rem; }
-[data-theme="journal"] .box h2, [data-theme="journal"] .callout h2, [data-theme="journal"] .listhead h2 { border-bottom: 0; padding-bottom: 0; }
-[data-theme="journal"] .pub .pub__title { font-size: 1.25rem; }
-[data-theme="journal"] .pub .pub__title a { color: var(--navy); }
-[data-theme="journal"] .notice { background: var(--navy); color: #fff; }
-[data-theme="journal"] .lede { font-family: var(--font-head); font-size: 1.15rem; }
-[data-theme="journal"] .btn { border-radius: 2px; }
-
-/* D. HUB blue: built from the wheel's own two blues, so the site and the logo read as one thing. */
-[data-theme="wheel"] { --navy: #0c3b73; --navy-deep: #08294f; --blue: #0a6fc0; --link: #0a62ad; --sky: #cfe4f8; --sky-light: #eef5fc; --grey: #f3f7fb; --rule: #d3dfec; }
-[data-theme="wheel"] .notice { background: var(--navy-deep); color: #fff; }
-[data-theme="wheel"] .titlebar { background: var(--navy); border-bottom: 5px solid #0b7fd6; }
-[data-theme="wheel"] .titlebar__name { color: #fff; font-weight: 700; }
-[data-theme="wheel"] .titlebar__name img { box-shadow: 0 0 0 2px #fff; }
-[data-theme="wheel"] .crumbs { color: #cfe4f8; }
-[data-theme="wheel"] .crumbs a { color: #fff; }
-[data-theme="wheel"] h1, [data-theme="wheel"] h2 { font-weight: 700; }
-[data-theme="wheel"] .side ul a[aria-current="page"] { color: var(--navy); }
-[data-theme="wheel"] .pub .pub__title a { color: var(--navy); }
-[data-theme="wheel"] .spokes { background: var(--sky-light); }
-
-/* E. Faculty page, big wheel: option A with the turnable wheel as the home page hero. */
+/* Faculty page, big wheel (not in the menu; ?theme=hero): option A with the turnable wheel as the home page hero. */
 .hero { display: none; }
 [data-theme="hero"] .hero { display: block; background: var(--sky-light); border-bottom: 1px solid var(--sky); overflow: hidden; }
 [data-theme="hero"] .home-intro { display: none; }
