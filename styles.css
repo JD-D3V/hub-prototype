@@ -170,7 +170,7 @@ legend { padding: 0; margin-bottom: 0.4rem; }
 .wheel .lab { will-change: opacity; }
 .wheel .spoke .lab--far { opacity: 0; }
 .wheel .hubdisc { fill: #fff; stroke: var(--wheel-navy); stroke-width: 10; }
-.wheel .hubtext { fill: var(--wheel-navy); font-family: "Open Sans", sans-serif; font-weight: 800; font-size: 68px; }
+.wheel .hubtext { fill: var(--wheel-navy); font-family: "Open Sans", sans-serif; font-weight: 800; font-size: 52px; }
 .wheel.is-grabbing svg > *, .wheel.is-grabbing .spoke { cursor: grabbing; }
 /* The spoke a click would choose. Set from script, because a click anywhere in a spoke's slice of the wheel chooses it. */
 .wheel .spoke.is-hover:not(.is-on) .spoke__bar { background: #1a5aa6; }

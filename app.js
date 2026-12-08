@@ -148,7 +148,7 @@ function buildWheel(box, onPick, side = "right") {
   box.insertAdjacentHTML("afterbegin", `<div class="wheel" role="img" aria-label="The HUB wheel with seven spokes: ${SPOKES.map((s) => esc(s.name)).join(", ")}. Use the Spoke menu to choose one.">
     <div class="wheel__ring"><svg viewBox="-500 -500 1000 1000" aria-hidden="true" focusable="false"><circle class="rim" r="480"/><circle class="inner" r="392"/></svg></div>
     <div class="wheel__spin"><div class="wheel__words" style="transform:rotate(${-base}deg)">${words}</div>${spokes}</div>
-    <svg class="wheel__hub" viewBox="-500 -500 1000 1000" aria-hidden="true" focusable="false"><circle class="hubdisc" r="104"/><text class="hubtext" text-anchor="middle" dominant-baseline="central" y="3">HUB</text></svg>
+    <svg class="wheel__hub" viewBox="-500 -500 1000 1000" aria-hidden="true" focusable="false"><circle class="hubdisc" r="104"/><text class="hubtext" text-anchor="middle" dominant-baseline="central" y="-34">HUB</text><image class="hubbadge" href="assets/img/mru-badge-stacked.svg" x="-27" y="2" width="54" height="81" preserveAspectRatio="xMidYMid meet"/></svg>
   </div>`);
   const root = $(".wheel", box), spin = $(".wheel__spin", box), ring = $(".wheel__ring", box), gs = $$(".spoke", spin);
   // Everything that has a second drawing for the other way up, in pairs: [this way up, the other way up].
