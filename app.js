@@ -4,8 +4,11 @@ const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const spokeOf = (id) => SPOKES.find((s) => s.id === id);
+const spokeIds = (item) => (item.spokes && item.spokes.length ? item.spokes : [item.spoke]);
+const spokesOf = (item) => spokeIds(item).map(spokeOf);
+const hasSpoke = (item, spokeId) => spokeIds(item).includes(spokeId);
 const sectorOf = (id) => SECTORS.find((s) => s.id === id);
-const itemsIn = (spokeId) => ITEMS.filter((i) => i.spoke === spokeId);
+const itemsIn = (spokeId) => ITEMS.filter((i) => hasSpoke(i, spokeId));
 const plural = (n, one, many = one + "s") => `${n} ${n === 1 ? one : many}`;
 // A link asked for an id the site does not have. The page says so and offers ways on. It never shows some other
 // publication or spoke in its place, and the id from the address is not written into the page.
@@ -46,9 +49,9 @@ const summaryWords = (i) => [i.title, i.bluf, i.why, ...i.takeaways, ...i.action
 const readMinutes = (i) => Math.max(1, Math.ceil(summaryWords(i) / 200));
 
 function pub(item, { summary = true, h = 3, compact = false } = {}) {
-  const s = spokeOf(item.spoke);
+  const spokes = spokesOf(item).map((s) => `<span>${esc(s.name)}</span>`).join("");
   return `<li class="pub">
-    <p class="pub__type"><span>${esc(item.type)}</span><span>${esc(s.name)}</span></p>
+    <p class="pub__type"><span>${esc(item.type)}</span>${spokes}</p>
     <h${h} class="pub__title"><a href="summary.html?id=${item.id}">${esc(item.title)}</a></h${h}>
     ${summary ? `<p class="pub__sum">${esc(item.finding)}</p>` : ""}
     <p class="pub__foot">${compact ? "" : `<span>${esc(item.dept)}</span><span>Published ${esc(item.published)}</span>`}<span>${readMinutes(item)} minute read</span><span>For ${esc(item.audience)}</span></p>
@@ -498,6 +501,82 @@ function askReaders() {
     if (!$("#ask-consent").checked) return bad("Tick the box to agree, or close this question with the × at the top.", $("#ask-consent"));
     step(5);
   });
+}
+
+// Minimal ISO-18004 QR code SVG generator (Byte mode, ECC Level L, Versions 1-6: up to 134 UTF-8 bytes) for printed summaries.
+function qrSvg(text) {
+  const bytes = [...new TextEncoder().encode(text)];
+  const V = [[1, 19, 7, 1, []], [2, 34, 10, 1, [6, 18]], [3, 55, 15, 1, [6, 22]], [4, 80, 20, 1, [6, 26]], [5, 108, 26, 1, [6, 30]], [6, 136, 18, 2, [6, 34]]];
+  const cfg = V.find(([, cap]) => bytes.length + 2 <= cap);
+  if (!cfg) return "";
+  const [ver, cap, ecLen, blocks, align] = cfg, size = ver * 4 + 17;
+  const bits = [], push = (v, n) => { for (let i = n - 1; i >= 0; i--) bits.push((v >> i) & 1); };
+  push(4, 4); push(bytes.length, 8);
+  for (const b of bytes) push(b, 8);
+  push(0, Math.min(4, cap * 8 - bits.length));
+  while (bits.length % 8) bits.push(0);
+  const data = [];
+  for (let i = 0; i < bits.length; i += 8) data.push(bits.slice(i, i + 8).reduce((a, b) => (a << 1) | b, 0));
+  for (let i = 0; data.length < cap; i++) data.push(i % 2 ? 0x11 : 0xec);
+  const gfMul = (a, b) => { let r = 0; for (let i = 0; i < 8; i++) { if (b & 1) r ^= a; const hi = a & 0x80; a = (a << 1) & 0xff; if (hi) a ^= 0x1d; b >>= 1; } return r; };
+  let gen = [1], root = 1;
+  for (let i = 0; i < ecLen; i++) {
+    const next = new Array(gen.length + 1).fill(0);
+    for (let j = 0; j < gen.length; j++) { next[j] ^= gen[j]; next[j + 1] ^= gfMul(gen[j], root); }
+    gen = next; root = gfMul(root, 2);
+  }
+  const rs = (blk) => {
+    const rem = new Array(ecLen).fill(0);
+    for (const b of blk) { const f = b ^ rem.shift(); rem.push(0); for (let i = 0; i < ecLen; i++) rem[i] ^= gfMul(gen[i + 1], f); }
+    return rem;
+  };
+  const bSize = cap / blocks, dBlocks = [], eBlocks = [];
+  for (let i = 0; i < blocks; i++) { const blk = data.slice(i * bSize, (i + 1) * bSize); dBlocks.push(blk); eBlocks.push(rs(blk)); }
+  const cw = [];
+  for (let i = 0; i < bSize; i++) for (const b of dBlocks) cw.push(b[i]);
+  for (let i = 0; i < ecLen; i++) for (const b of eBlocks) cw.push(b[i]);
+  const m = Array.from({ length: size }, () => Array(size).fill(0));
+  const f = Array.from({ length: size }, () => Array(size).fill(false));
+  const set = (r, c, v) => { if (r >= 0 && r < size && c >= 0 && c < size) { m[r][c] = v ? 1 : 0; f[r][c] = true; } };
+  const finder = (r0, c0) => {
+    for (let dr = -1; dr <= 7; dr++) for (let dc = -1; dc <= 7; dc++) {
+      const inB = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+      set(r0 + dr, c0 + dc, inB && Math.max(Math.abs(dr - 3), Math.abs(dc - 3)) !== 2);
+    }
+  };
+  finder(0, 0); finder(0, size - 7); finder(size - 7, 0);
+  for (let i = 8; i < size - 8; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+  for (const r of align) for (const c of align) {
+    if (f[r][c]) continue;
+    for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) set(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+  }
+  for (let i = 0; i < 9; i++) { if (i !== 6) { set(8, i, 0); set(i, 8, 0); } }
+  for (let i = 0; i < 8; i++) { set(8, size - 1 - i, 0); set(size - 1 - i, 8, 0); }
+  set(size - 8, 8, 1);
+  let bi = 0;
+  for (let col = size - 1; col >= 1; col -= 2) {
+    if (col === 6) col = 5;
+    const up = ((col + 1) >> 1) % 2 === 0;
+    for (let i = 0; i < size; i++) {
+      const r = up ? size - 1 - i : i;
+      for (const c of [col, col - 1]) {
+        if (f[r][c]) continue;
+        const bit = bi < cw.length * 8 ? (cw[bi >> 3] >> (7 - (bi & 7))) & 1 : 0;
+        bi++;
+        m[r][c] = bit ^ ((r + c) % 2 === 0 ? 1 : 0);
+      }
+    }
+  }
+  const fmt = 0x77c4; // ECC L (01) + Mask 0 (000)
+  for (let i = 0; i < 15; i++) {
+    const bit = (fmt >> i) & 1;
+    if (i < 6) m[i][8] = bit; else if (i < 8) m[i + 1][8] = bit; else if (i === 8) m[8][7] = bit; else m[8][14 - i] = bit;
+    if (i < 8) m[8][size - 1 - i] = bit; else m[size - 15 + i][8] = bit;
+  }
+  let d = "";
+  for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) if (m[r][c]) d += `M${c + 2} ${r + 2}h1v1h-1z`;
+  const box = size + 4;
+  return `<svg class="print-qr" viewBox="0 0 ${box} ${box}" role="img" aria-label="QR code to open this publication online"><rect width="${box}" height="${box}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
 }
 
 chrome(); initSpokes(); simpleForms();

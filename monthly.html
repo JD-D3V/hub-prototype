@@ -27,7 +27,7 @@
   const months = [...new Set(ITEMS.map((i) => i.date))];
   $("#months").innerHTML = months.map((m) => {
     const items = ITEMS.filter((i) => i.date === m);
-    const spokes = [...new Set(items.map((i) => spokeOf(i.spoke).name))];
+    const spokes = [...new Set(items.flatMap((i) => spokesOf(i).map((s) => s.name)))];
     return `<section aria-labelledby="m-${m.replace(/\W/g, "")}">
       <h2 id="m-${m.replace(/\W/g, "")}">${esc(m)}</h2>
       <p class="muted small">${plural(items.length, "new publication")}, in ${spokes.map(esc).join(", ")}.</p>

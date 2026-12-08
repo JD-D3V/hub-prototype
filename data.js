@@ -2,7 +2,7 @@
 // None of these are real findings, authors, reviewers or DOIs. Replace with data from the journal system at build time.
 //
 // Shape of a publication (every field is used somewhere on the site):
-//   id, spoke, type, title, dept  type is one of the formats on the For authors page, or "Summary of a published paper"
+//   id, spoke, spokes?, type, title, dept  spoke is the primary spoke; optional spokes[] lists all aligned spokes (one or more)
 //   authors: [{ role }]            role-described placeholders. No names are invented; the page prints "Author name" in their place.
 //   received, accepted, published  sample dates, written out. date is the month for short listings.
 //   audience                       the readers it was written for, as a short phrase ("clinical educators")
@@ -64,7 +64,7 @@ const SECTORS = [
 
 const ITEMS = [
   {
-    id: "debrief-speak-up", spoke: "simulation", type: "Applied research",
+    id: "debrief-speak-up", spoke: "simulation", spokes: ["simulation", "sotl"], type: "Applied research",
     title: "Five-minute debriefs after simulation and speaking up on the unit",
     dept: "School of Nursing and Midwifery",
     authors: [{ role: "Faculty member, School of Nursing and Midwifery" }, { role: "Clinical nurse educator, practice partner" }],
@@ -138,7 +138,7 @@ const ITEMS = [
     story: null,
   },
   {
-    id: "winter-walking-groups", spoke: "aging", type: "Practice brief",
+    id: "winter-walking-groups", spoke: "aging", spokes: ["aging", "health-movement"], type: "Practice brief",
     title: "Indoor walking groups for older adults over one winter",
     dept: "Department of Health and Physical Education",
     authors: [{ role: "Faculty member, Department of Health and Physical Education" }, { role: "Recreation programmer, practice partner" }],
@@ -246,7 +246,7 @@ const ITEMS = [
     story: null,
   },
   {
-    id: "educator-learning-circles", spoke: "plc", type: "Practice brief",
+    id: "educator-learning-circles", spoke: "plc", spokes: ["plc", "children-youth"], type: "Practice brief",
     title: "Monthly learning circles in child care centres: what kept them meeting",
     dept: "Department of Child Studies and Social Work",
     authors: [{ role: "Faculty member, Department of Child Studies and Social Work" }, { role: "Child care centre director, practice partner" }],
@@ -313,7 +313,7 @@ const ITEMS = [
     story: null,
   },
   {
-    id: "strength-routines-residents", spoke: "aging", type: "Intervention guide",
+    id: "strength-routines-residents", spoke: "aging", spokes: ["aging", "health-movement"], type: "Intervention guide",
     title: "Ten-minute strength routines residents keep doing",
     dept: "Department of Health and Physical Education",
     authors: [{ role: "Faculty member, Department of Health and Physical Education" }, { role: "Recreation therapist, practice partner" }],
@@ -413,7 +413,7 @@ const ITEMS = [
     story: null,
   },
   {
-    id: "team-meeting-agenda", spoke: "plc", type: "Field toolkit",
+    id: "team-meeting-agenda", spoke: "plc", spokes: ["plc", "sotl"], type: "Field toolkit",
     title: "A one-page agenda for teacher learning teams",
     dept: "Department of Education",
     authors: [{ role: "Faculty member, Department of Education" }, { role: "Assistant principal, practice partner" }],
@@ -550,5 +550,13 @@ const ITEMS = [
 
 // A sample journal-style abstract for the first item, shown beside its plain-language summary on the For authors page.
 const SAMPLE_ABSTRACT = "Background: Psychological safety and voice behaviour among novice registered nurses remain under-theorised within simulation-based education. Methods: A quasi-experimental, non-equivalent comparison group design (n = 86) evaluated a brief structured post-simulation debriefing protocol against the usual simulation session across two academic terms. Preceptor-rated latency to first safety-related voice event served as the primary outcome. Results: Participants exposed to the structured protocol demonstrated significantly reduced latency to voice (p < .05), with the effect moderated by time since licensure. Conclusions: Abbreviated structured debriefing may constitute a scalable adjunct to simulation curricula for cultivating speaking-up behaviours in transition-to-practice populations.";
+
+// Sample author statements collected at pre-screen (L195-198 of the 30 Nov guidelines). Shown on each publication page.
+const DEFAULT_STATEMENTS = {
+  ai: "No generative AI was used in writing or analysis (sample).",
+  coi: "None declared (sample).",
+  data: "De-identified summary data available from the lead author on request (sample).",
+  funding: "No external funding (sample).",
+};
 
 const TYPES = [...new Set(ITEMS.map((i) => i.type))];

@@ -22,16 +22,19 @@
       .facts dd { margin-bottom: 0.5rem; }
     }
     .printonly { display: none; }
-    /* On paper the review record and the licence sit side by side under the summary, with labels beside their values. */
+    /* On paper the review record, author statements and licence sit side by side under the summary, with labels beside their values. */
     @media print {
       .article { display: block; }
       .printonly { display: block; }
-      .meta { margin-bottom: 5pt; }
+      .print-foot { display: flex; align-items: center; gap: 8pt; margin-top: 3pt; }
+      .print-qr { width: 42pt; height: 42pt; flex: 0 0 auto; border: 0.5pt solid #ccc; }
+      .meta { margin-bottom: 4pt; }
       .files li { padding: 0; border: 0; }
       .files span { display: inline; margin-left: 6pt; }   /* each file on one line */
-      .rail { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 8pt; align-items: start; margin-top: 8pt; }
-      .rail .box { margin: 0; }
-      .rail .meta { grid-template-columns: auto 1fr; row-gap: 1pt; }
+      .rail { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1.35fr) minmax(0, 0.9fr); gap: 6pt; align-items: start; margin-top: 5pt; }
+      .rail .box { margin: 0; padding: 5pt 6pt; font-size: 7.5pt; line-height: 1.25; }
+      .rail .box h2 { font-size: 8.5pt; margin-bottom: 2pt; }
+      .rail .meta { grid-template-columns: auto 1fr; row-gap: 1pt; column-gap: 5pt; font-size: 7.5pt; }
       .rail .meta dd { margin-bottom: 0; }
     }
   </style>
@@ -93,7 +96,10 @@
 
         <h2 id="cite-h">How to cite</h2>
         <p class="cite" id="cite"></p>
-        <p class="printonly small" id="print-address"></p>
+        <div class="printonly print-foot">
+          <span id="print-qr"></span>
+          <p class="small" id="print-address" style="margin:0"></p>
+        </div>
 
         <section class="noprint">
           <h2>Related publications</h2>
@@ -146,6 +152,10 @@
           <p>Whether reviewers are named is not decided yet.</p>
           <p class="noprint"><a href="reviewers.html">How review works</a></p>
         </div>
+        <div class="box" id="statements">
+          <h2>Author statements</h2>
+          <dl class="meta" data-statements></dl>
+        </div>
         <div class="box">
           <h2>Licence</h2>
           <p>Free to share and adapt for non-commercial use under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>.</p>
@@ -169,7 +179,7 @@
   const item = asked === null ? ITEMS[0] : ITEMS.find((i) => i.id === asked);
   if (!item) notFound("Publication", [["browse.html", "See all publications"], ["index.html", "Browse by spoke on the HUB home page"], ["ask.html", "Ask for research on a topic you cannot find"]]);
   else {
-  const s = spokeOf(item.spoke);
+  const ss = spokesOf(item), s = ss[0];
   const doi = `10.xxxxx/hub.${item.id}`;
   const address = new URL(`summary.html?id=${item.id}`, location.href).href;
   const li = (arr) => arr.map((t) => `<li>${esc(t)}</li>`).join("");
@@ -181,12 +191,13 @@
 
   // No names are invented: each author is a placeholder with a real kind of role.
   const sectors = item.sectors.map((id) => `<a href="browse.html?sector=${id}">${esc(sectorOf(id).name)}</a>`).join("; ");
+  const spokeHtml = ss.map((x) => `<a href="spoke.html?id=${x.id}">${esc(x.full || x.name)}</a>`).join("; ");
   $("#meta").innerHTML = rows([
     ["Authors", `<ul>${item.authors.map((a) => `<li>Author name, ${esc(a.role)} <a class="orcid" href="https://orcid.org/" aria-label="ORCID iD for this author (sample)">ORCID iD</a></li>`).join("")}</ul>
       <span class="muted">(names and ORCID iDs appear here; sample) Every author must give an ORCID iD, a free ID number for researchers.</span>`, " data-authors"],
     ["Published", esc(item.published)],
     ["Format", esc(item.type)],
-    ["Spoke", `<a href="spoke.html?id=${s.id}">${esc(s.full || s.name)}</a>`],
+    [ss.length > 1 ? "Spokes" : "Spoke", spokeHtml],
     ["Written for", `${esc(item.audience[0].toUpperCase() + item.audience.slice(1))} (${sectors})`],
     ["Reading level", `${esc(item.level)} (${GRADES[item.level]}). About ${plural(readMinutes(item), "minute")} to read, at 200 words a minute.`],
     ["DOI", `${doi} (sample)`],
@@ -214,20 +225,32 @@
   const names = item.authors.map((_, i) => `Author, ${"ABCDEFGH"[i]}.`);
   const byline = names.length > 1 ? `${names.slice(0, -1).join(", ")}, &amp; ${names.at(-1)}` : names[0];
   $("#cite").innerHTML = `${byline} (${item.published.slice(-4)}). ${esc(item.title)}. <em>The HUB: Research to Practice &amp; Back Again</em>. https://doi.org/${doi} (sample DOI)`;
-  $("#print-address").textContent = `Read this online and tell the HUB how you used it: ${address}`;
+  $("#print-qr").innerHTML = qrSvg(address);
+  $("#print-address").textContent = `Scan or open online for full files and to tell the HUB how you used this work: ${address}`;
 
-  // Related work is the rest of the spoke. Sharing a sector does not make two studies related, so the sectors are given as links instead.
+  // Related work shares at least one spoke with this item. Sharing a sector does not make two studies related, so the sectors are given as links instead.
   const others = ITEMS.filter((i) => i.id !== item.id);
-  const related = others.filter((i) => i.spoke === item.spoke);
+  const related = others.filter((i) => spokeIds(i).some((id) => hasSpoke(item, id)));
   $("[data-related]").innerHTML = related.map((i) => pub(i, { h: 3 })).join("") || `<li class="pub">This is the only publication in ${esc(s.name)} so far.</li>`;
   $("#same-readers").innerHTML = `More written for readers in ${item.sectors.map((id) => `<a href="browse.html?sector=${id}">${esc(sectorOf(id).name)}</a>`).join(" and ")}.`;
   $("#all-spoke").href = `spoke.html?id=${s.id}`;
   $("#all-spoke").textContent = `All ${s.name} publications`;
+  if (ss.length > 1) {
+    $("#all-spoke").insertAdjacentHTML("afterend", ss.slice(1).map((x) => ` · <a href="spoke.html?id=${x.id}">All ${esc(x.name)} publications</a>`).join(""));
+  }
 
   $("[data-review]").innerHTML = rows([
     ["Received", esc(item.received)], ["Accepted", esc(item.accepted)], ["Published", esc(item.published)],
     ["Academic review", esc(item.review.academic)], ["Practice review", esc(item.review.practice)],
     ["Plain-language check", "Automated check by Gemini AI. Advisory: the spoke lead decides what to do with its recommendations."],
+  ]);
+
+  const dis = { ...DEFAULT_STATEMENTS, ...(item.statements || {}) };
+  $("[data-statements]").innerHTML = rows([
+    ["AI use", esc(dis.ai)],
+    ["Conflicts of interest", esc(dis.coi)],
+    ["Data availability", esc(dis.data)],
+    ["Funding", esc(dis.funding)],
   ]);
 
   // The actions near the top. The reader question never gates the file: the download starts first, then the question appears beside the page.

@@ -78,8 +78,8 @@
   // the steps for practice, the files, who it was written for, and the name and description of its spoke.
   const about = (i) => [i.title, i.type, i.finding, i.bluf, i.why, ...i.takeaways, ...i.actions.flatMap((a) => [a.who, ...a.steps]), ...i.files.map((f) => f.label)].join(" ").toLowerCase();
   const words = new Map(ITEMS.map((i) => {
-    const s = spokeOf(i.spoke);
-    return [i, [about(i), i.audience, i.level, ...i.sectors.map((id) => sectorOf(id).name), i.dept, s.name, s.full, s.blurb].join(" ").toLowerCase()];
+    const ss = spokesOf(i);
+    return [i, [about(i), i.audience, i.level, ...i.sectors.map((id) => sectorOf(id).name), i.dept, ...ss.flatMap((s) => [s.name, s.full, s.blurb])].join(" ").toLowerCase()];
   }));
   // What each publication is about, without the names of its department, sector and spoke. The any-word search below
   // reads only this, so that "mental health" does not list every publication from a department with Health in its name.
@@ -92,7 +92,7 @@
   function render() {
     const text = q.value.trim(), terms = text.toLowerCase().split(/\s+/).filter(Boolean).map(stem);
     const spoke = fSpoke.value, type = fType.value, sector = fFor.value, sort = fSort.value;
-    const inFilters = ITEMS.filter((i) => (!spoke || i.spoke === spoke) && (!type || i.type === type) && (!sector || i.sectors.includes(sector)));
+    const inFilters = ITEMS.filter((i) => (!spoke || hasSpoke(i, spoke)) && (!type || i.type === type) && (!sector || i.sectors.includes(sector)));
     let hits = inFilters.filter((i) => terms.every((t) => words.get(i).includes(t)));
     // No publication has every search word: show the ones that are about at least one of them, and say so.
     // A word that a third of the catalogue shares says nothing about the topic, so it cannot be the only match.
